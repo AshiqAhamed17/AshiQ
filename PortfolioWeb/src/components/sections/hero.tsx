@@ -56,6 +56,9 @@ const socialLinks = (Object.entries(siteConfig.socials) as [SocialPlatform, type
 );
 
 const connectLinks = [
+  // "schedule a meet" is only shown when you set siteConfig.contact.calUrl
+  // (e.g. a Cal.com/Calendly link). Without a URL the button would be dead,
+  // so it's filtered out below.
   {
     label: "schedule a meet",
     href: siteConfig.contact.calUrl,
@@ -74,7 +77,7 @@ const connectLinks = [
     icon: <FileText className="h-3.5 w-3.5" />,
     external: true,
   },
-];
+].filter((link) => link.href !== "");
 
 function SocialPreviewCard({ loading, data, platform, username }: any) {
 

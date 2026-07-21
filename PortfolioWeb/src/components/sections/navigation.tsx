@@ -13,6 +13,7 @@ import SuitcaseIcon from "@/components/icons/briefcase";
 import MagnifierIcon from "@/components/icons/beaker";
 import StarSparkleIcon from "@/components/icons/star-sparkle";
 import BookIcon from "@/components/icons/book";
+import ClipboardIcon from "@/components/icons/clipboard";
 import {
   Tabs,
   TabsList,
@@ -27,6 +28,7 @@ const iconMap = {
   "/projects": CodeEditorIcon,
   "/experience": SuitcaseIcon,
   "/blogs": BookIcon,
+  "/audits": ClipboardIcon,
   "/hackathons": StarSparkleIcon,
   "/research": MagnifierIcon,
 };

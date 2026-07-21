@@ -33,7 +33,7 @@ export const siteConfig = {
     intros: [
       "Blockchain Developer",
       "ZKP Engineer",
-      "CS Student",
+      "Backend Engineer",
       "Cryptography Enthusiast",
       "Smart Contract Auditor",
     ],
@@ -124,42 +124,86 @@ export const siteConfig = {
   ],
 
   // ── Content: Experiences ──────────────────────────────────────────────────
-  // Add your experiences here as you accumulate them.
-  experiences: [] as Array<{
-    role: "Blockchain Developer Intern";
-    year: "2025";
-    company: "Hooman Digital";
-    type: "Remote";
-    location: "Kolkata, India";
-    logo: "/hooman.png";
-    responsibility: [
-      { text: "Contributed to building privacy  preserving ZK L2 solutions in Aztec.", bold: false },
-      { text: "Built ZK circuits for proving "}
-    ];
-    techstacks: ["ZKP", "Typescript", "Solidity", "Aztec", "Rust"];
-  }>,
-
-  // ── Content: Projects ─────────────────────────────────────────────────────
-  projects: [
+  //  Each object below is ONE role. Add a new object to the array for every
+  //  new experience — the Experience page shows the newest (last) one first.
+  //  `responsibility` is a list of bullet points: each item is a plain string,
+  //  or an array of { text, bold } segments if you want to emphasise part of a
+  //  bullet. `logo` and `link` are optional.
+  experiences: [
     {
-      title: "Zero-Knowledge Circuits",
-      category: "Research · ZK Engineering",
-      description:
-        "Building and experimenting with custom zero-knowledge circuits and constraint systems using Noir and Circom. Exploring zkSNARKs and zk-STARKs from first principles.",
-      techstacks: ["Noir", "Circom", "Rust", "Solidity", "zkSNARKs"],
-      status: "building",
-      github: "AshiqAhamed17",
-      preview: "/projects/zk-circuits.png",
+      role: "Full Stack engineer Intern",
+      company: "Bipolar Factory",
+      year: "2026",
+      type: "Remote",
+      location: "Bangalore, India",
+      // To show a company logo, add the image to /public and set it here,
+      // e.g. logo: "/bipolar.png". Without it, the company initials are shown.
+      // logo: "/bipolar.png",
+      responsibility: [
+        "Worked on WebRTC, Video streaming, and real-time communication features for the platform.",
+
+      ],
+      techstacks: ["Go", "React", "Node.js", "Rust", "WebRTC", "TypeScript"],
+
+    },
+
+    {
+      role: "Blockchain Developer Intern",
+      company: "Hooman Digital",
+      year: "2025",
+      type: "Remote",
+      location: "Kolkata, India",
+      // To show a company logo, add the image to /public and set it here,
+      // e.g. logo: "/hooman.png". Without it, the company initials are shown.
+      // logo: "/hooman.png",
+      responsibility: [
+        "Contributed to building privacy-preserving ZK L2 solutions on Aztec.",
+        "Built ZK circuits",
+        "Audited 10+ smart contracts", // TODO: finish this sentence
+      ],
+      techstacks: ["ZKP", "Rust", "TypeScript", "Solidity", "Aztec", "Rust"],
     },
     {
-      title: "Smart Contract Security Research",
-      category: "Security · Auditing",
+      role: "Software Engineer Intern",
+      company: "RampeX technologies",
+      year: "2024",
+      type: "remote",
+      location: "Chennai, India",
+      // logo: "/tech-innovations.png",
+      responsibility: [
+        "Developed and maintained web applications using React and Node.js.",
+        "Collaborated with cross-functional teams to deliver high-quality software solutions.",
+      ],
+      techstacks: ["JavaScript", "React", "Node.js", "Python"],
+    }
+  ],
+
+  // ── Content: Projects ─────────────────────────────────────────────────────
+  //  For a clickable card + GitHub star count, set `github: "owner/repo"` (the
+  //  FULL repo path — NOT just your username, or the link/stars break). If a
+  //  project has no repo yet, use `link: "https://..."` instead.
+  //  To show a preview image, drop it in /public/projects and set
+  //  `preview: "/projects/your-image.png"`. (Removed for now — those images
+  //  didn't exist yet, which showed broken thumbnails.)
+  projects: [
+    {
+      title: "ZK-AfterLife",
+      category: "Blockchain · Research · Zero-Knowledge Proofs",
+      description:
+        "Build a Privacy first Crypto Inheritance protocol using Noir and Circom. Exploring zkSNARKs and zk-STARKs from first principles.",
+      techstacks: ["Noir", "Circom", "Rust", "Solidity", "zkSNARKs"],
+      status: "building",
+      github: "AshiqAhamed17/zk-afterlife",
+    },
+    {
+      title: "ZK-ExplorX",
+      category: "Blockchain · Research · Backend",
       description:
         "Analyzing smart contract vulnerabilities, studying audit reports, and investigating real-world attack vectors to build practical security expertise in the EVM ecosystem.",
-      techstacks: ["Solidity", "Foundry", "Slither", "Hardhat", "EVM"],
-      status: "active",
-      github: "AshiqAhamed17",
-      preview: "/projects/security-research.png",
+      techstacks: ["Next.js", "TypeScript", "Node.js"],
+      status: "Building",
+      // TODO: replace with the real repo path, e.g. "AshiqAhamed17/zk-explorx"
+      link: "https://github.com/AshiqAhamed17",
     },
     {
       title: "Ethereum & ZK Protocol Research",
@@ -168,32 +212,62 @@ export const siteConfig = {
         "Studying rollup architectures, Aztec-style privacy systems, and ZK protocol design. Focused on understanding Ethereum internals and the cryptographic foundations of ZK rollups.",
       techstacks: ["Ethereum", "ZK Rollups", "Rust", "Solidity", "Cryptography"],
       status: "building",
-      github: "AshiqAhamed17",
-      preview: "/projects/protocol-research.png",
+      link: "https://github.com/AshiqAhamed17",
     },
   ],
 
   // ── Content: Hackathons ───────────────────────────────────────────────────
-  // Add hackathon entries here as you participate in them.
-  hackathons: [] as Array<{
-    title: "ETHGlobal New Delhi 2025";
-    event: "ETHGlobal New Delhi 2025";
-    year: "2025";
-    placement?: "";
-    college?: "";
-    body: Array<{ text: string; bold?: boolean }>;
-    techstacks: string[];
-    link?: string;
-  }>,
+  //  Each object is ONE hackathon (shown on the home page). `body` is an array
+  //  of { text, bold } segments describing what you built. `placement`,
+  //  `college`, and `link` are optional.
+  hackathons: [
+    {
+      title: "ETHGlobal New Delhi 2025",
+      event: "ETHGlobal New Delhi 2025",
+      year: "2025",
+      placement: "Participant", // e.g. "1st Place", "Bounty Winner", "Qualifier"
+      college: "", // optional — your college/team name
+      body: [
+        { text: "Built " },
+        { text: "a ZK-powered project", bold: true }, // TODO: describe what you built
+        { text: " at ETHGlobal New Delhi." },
+      ],
+      techstacks: ["Solidity", "Noir", "TypeScript"], // TODO: update
+      // link: "https://ethglobal.com/showcase/your-project",
+    },
+  ],
 
   // ── Content: Research ─────────────────────────────────────────────────────
   research: [] as Array<{
     title: string;
+
     year: string;
     authors?: string[];
     venue?: string;
     link?: string;
     description?: string;
+  }>,
+
+  // ── Content: Audits ───────────────────────────────────────────────────────
+  //  Security reviews / audit contest entries, shown on the /audits page.
+  //  Add a real object per audit, e.g.:
+  //    {
+  //      project: "Some Protocol",
+  //      platform: "Code4rena",          // or "Sherlock", "Solo", "CTF", …
+  //      date: "2025",
+  //      description: "Reviewed the staking module; found a reentrancy bug.",
+  //      findings: "1 High · 2 Medium",  // optional summary
+  //      techstacks: ["Solidity", "Foundry"],
+  //      link: "https://link-to-report",  // optional
+  //    }
+  audits: [] as Array<{
+    project: string;
+    platform?: string;
+    date: string;
+    description: string;
+    findings?: string;
+    techstacks: string[];
+    link?: string;
   }>,
 };
 
