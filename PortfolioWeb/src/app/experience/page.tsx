@@ -34,7 +34,7 @@ const Experience = () => {
       }
     >
       <div>
-        {[...experiences].reverse().map((experience, index) => (
+        {experiences.map((experience, index) => (
           <Timeline {...experience} key={index} index={index} />
         ))}
       </div>

@@ -324,7 +324,7 @@ const Hero = ({ contributionData = [], lifetimeTotal = 0 }: HeroProps) => {
             </div>
 
             <p className="mt-2 text-[11px] font-medium uppercase tracking-widest text-muted-foreground md:text-sm">
-              CS Student &bull; Aspiring ZK &amp; Cryptography Engineer
+              {siteConfig.identity.tagline}
             </p>
           </div>
 
@@ -345,10 +345,10 @@ const Hero = ({ contributionData = [], lifetimeTotal = 0 }: HeroProps) => {
             About Me
           </h5>
           <p className="text-xs font-space-mono md:text-base md:leading-relaxed text-muted-foreground">
-            Hey there! I&apos;m a <strong className="font-semibold text-foreground">Computer Science student</strong> focused on <strong className="font-semibold text-foreground">Zero-Knowledge Proofs</strong>, <strong className="font-semibold text-foreground">cryptography</strong>, and <strong className="font-semibold text-foreground">privacy-preserving Ethereum systems</strong>.
+            Hey there! I&apos;m a <strong className="font-semibold text-foreground">Computer Science student</strong> and software engineer focused on <strong className="font-semibold text-foreground">Blockchain &amp; Ethereum</strong>, <strong className="font-semibold text-foreground">Zero-Knowledge Proofs</strong>, and <strong className="font-semibold text-foreground">backend engineering</strong>.
           </p>
           <p className="mt-4 text-xs font-space-mono md:text-base md:leading-relaxed text-muted-foreground">
-            Building deep expertise through <strong className="font-semibold text-foreground">ZK circuits</strong> (Noir &amp; Circom), <strong className="font-semibold text-foreground">protocol design</strong>, and <strong className="font-semibold text-foreground">real-world smart contract security research</strong>. I&apos;m passionate about <strong className="font-semibold text-foreground">ZK rollups</strong>, <strong className="font-semibold text-foreground">Aztec-style privacy systems</strong>, and understanding <strong className="font-semibold text-foreground">Ethereum internals</strong> from first principles.
+            Building deep expertise through <strong className="font-semibold text-foreground">ZK circuits</strong> (Noir &amp; Circom), <strong className="font-semibold text-foreground">protocol design</strong>, and real-world <strong className="font-semibold text-foreground">smart contract security research</strong> &mdash; alongside production backend work in <strong className="font-semibold text-foreground">Rust</strong>, APIs, and real-time systems. I&apos;m just as comfortable auditing a smart contract as I am shipping the backend behind a product.
           </p>
         </motion.div>
 

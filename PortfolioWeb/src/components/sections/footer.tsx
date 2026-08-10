@@ -92,9 +92,12 @@ const Footer = () => {
             </SeikoWatchModal>
           )}
           {location && (
-            <span className="flex items-center gap-1">
+            <span
+              className="flex items-center gap-1"
+              title="Detected from your own location — not mine"
+            >
               <LocationIcon className="h-3 w-3" />
-              {location}
+              You&apos;re viewing from {location}
               {weather && (
                 <>
                   <span>&middot;</span>

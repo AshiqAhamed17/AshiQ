@@ -28,8 +28,9 @@ export const siteConfig = {
     name: "Ashiq Ahamed",
     firstName: "Ashiq",
     title: "Computer Science Student",
-    tagline: "Aspiring Blockchain developer & Zero-knowledge Engineer",
-    bio: "Computer Science student focused on Blockchain, Zero-Knowledge Proofs, cryptography, and privacy-preserving Ethereum systems. Building deep expertise through ZK circuits, protocol design, and real-world security research.",
+    // Shown right under your name on the home page.
+    tagline: "CS Student · Blockchain & ZK Engineer · Backend (Rust)",
+    bio: "Computer Science student and software engineer focused on Blockchain, Ethereum, and Zero-Knowledge Proofs, with a strong backend engineering foundation in Rust. Building deep expertise through ZK circuits, protocol design, smart contract security research, and production backend systems.",
     intros: [
       "Blockchain Developer",
       "ZKP Engineer",
@@ -94,9 +95,13 @@ export const siteConfig = {
     titleTemplate: "%s | Ashiq Ahamed",
     defaultTitle: "Ashiq Ahamed",
     defaultDescription:
-      "Computer Science student focused on Blockchain , web3, Zero-Knowledge Proofs, cryptography, and privacy-preserving Ethereum systems. Portfolio showcasing ZK circuits, smart contract security research, and protocol design.",
+      "Computer Science student and software engineer focused on Blockchain, Ethereum, Zero-Knowledge Proofs, and backend engineering in Rust. Portfolio showcasing ZK circuits, smart contract security research, and backend systems.",
     keywords: [
       "Ashiq Ahamed",
+      "Blockchain Developer",
+      "Web3 Security Researcher",
+      "ZKP Engineer",
+      "Backend Engineer",
       "0xArektQ",
       "Zero-Knowledge Proofs",
       "ZK Circuits",
@@ -124,8 +129,9 @@ export const siteConfig = {
   ],
 
   // ── Content: Experiences ──────────────────────────────────────────────────
-  //  Each object below is ONE role. Add a new object to the array for every
-  //  new experience — the Experience page shows the newest (last) one first.
+  //  Each object below is ONE role. The Experience page renders this array
+  //  top to bottom exactly as written, so put your MOST RECENT role FIRST
+  //  (at the top of the array) and older roles after it.
   //  `responsibility` is a list of bullet points: each item is a plain string,
   //  or an array of { text, bold } segments if you want to emphasise part of a
   //  bullet. `logo` and `link` are optional.
@@ -194,16 +200,18 @@ export const siteConfig = {
       techstacks: ["Noir", "Circom", "Rust", "Solidity", "zkSNARKs"],
       status: "building",
       github: "AshiqAhamed17/zk-afterlife",
+      link: "https://zkafterlife1711.vercel.app/",
     },
     {
       title: "ZK-ExplorX",
-      category: "Blockchain · Research · Backend",
+      category: "Blockchain · Research · Backend, ZKP",
       description:
-        "Analyzing smart contract vulnerabilities, studying audit reports, and investigating real-world attack vectors to build practical security expertise in the EVM ecosystem.",
-      techstacks: ["Next.js", "TypeScript", "Node.js"],
+        "ZK-explorX is a knowledge platform for exploring the ZK ecosystem (ZKsync, Starknet, Scroll, Polygon zkEVM, Linea, Aztec, Aleo, Mina, RISC Zero, SP1). It combines curated protocol research with live GitHub developer activity to answer the questions that actually matter to developers, researchers, and investors: which ecosystems are healthy, actively built, and worth your time?",
+      techstacks: ["Next.js", "TypeScript", "Node.js", "Noir","Solidity"],
       status: "Building",
       // TODO: replace with the real repo path, e.g. "AshiqAhamed17/zk-explorx"
-      link: "https://github.com/AshiqAhamed17",
+      github: "AshiqAhamed17/zk-explorx",
+      link: "https://zklearn1711.vercel.app/",
     },
     {
       title: "Ethereum & ZK Protocol Research",
@@ -214,6 +222,33 @@ export const siteConfig = {
       status: "building",
       link: "https://github.com/AshiqAhamed17",
     },
+    {
+      title: "Tsender",
+      category: "Blockchain · Development",
+      description:
+        "A hyper gas-efficient dApp for bulk ERC-20 token distribution, featuring a sleek carbon fiber UI and multi-chain support",
+      techstacks: ["Solidity","Next.js", "Express.js","TypeScript"],
+      status: "completed",
+      github: "AshiqAhamed17/tsender",
+      link: "https://t-sender.vercel.app/",
+    },
+
+    {
+      title: "Zk-mixer",
+      category: "Blockchain · Privacy · ZKP, ZK-SNARKs",
+      description:
+        "A privacy-preserving zkSNARK-based mixer built with Noir for educational exploration of zero-knowledge cryptography",
+      techstacks: ["Solidity", "Noir", "TypeScript"],
+      status: "building",
+      github: "AshiqAhamed17/zk-mixer",
+    },
+    {
+     title: "WebRTC Dashboard",
+      category: "WebRTC · Real-time Communication",
+      description:"A lightweight Video Management System that ingests live RTSP camera feeds via MediaMTX and plays them in the browser over WebRTC.",
+      techstacks: ["Go", "React", "Node.js", "WebRTC", "TypeScript"],
+      status: "building",
+    }
   ],
 
   // ── Content: Hackathons ───────────────────────────────────────────────────
@@ -235,6 +270,20 @@ export const siteConfig = {
       techstacks: ["Solidity", "Noir", "TypeScript"], // TODO: update
       // link: "https://ethglobal.com/showcase/your-project",
     },
+    {
+      title: "ETHMumbai 2026",
+      event: "ETHMumbai 2026",
+      year: "2026",
+      placement: "Participant",
+      college: "",
+      body: [
+        { text: "Built " },
+        { text: "a ZK-powered project", bold: true },
+        { text: " at ETHMumbai 2026." },
+      ],
+      techstacks: ["Solidity", "Rust", "Noir", "TypeScript"],
+      // link: "https://ethglobal.com/showcase/your-project",
+    }
   ],
 
   // ── Content: Research ─────────────────────────────────────────────────────
