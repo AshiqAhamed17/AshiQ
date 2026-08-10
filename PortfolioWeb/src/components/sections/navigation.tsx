@@ -28,7 +28,7 @@ const iconMap = {
   "/projects": CodeEditorIcon,
   "/experience": SuitcaseIcon,
   "/blogs": BookIcon,
-  "/audits": ClipboardIcon,
+  "/writeups": ClipboardIcon,
   "/hackathons": StarSparkleIcon,
   "/research": MagnifierIcon,
 };

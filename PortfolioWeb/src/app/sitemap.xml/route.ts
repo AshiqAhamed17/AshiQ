@@ -17,6 +17,7 @@ export async function GET() {
     { path: "", priority: "1.0", changefreq: "weekly" },
     { path: "/blogs", priority: "0.9", changefreq: "daily" },
     { path: "/projects", priority: "0.8", changefreq: "weekly" },
+    { path: "/writeups", priority: "0.8", changefreq: "weekly" },
     { path: "/experience", priority: "0.7", changefreq: "monthly" },
     { path: "/hackathons", priority: "0.7", changefreq: "monthly" },
     { path: "/research", priority: "0.7", changefreq: "monthly" },

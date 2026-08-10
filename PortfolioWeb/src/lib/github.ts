@@ -136,3 +136,23 @@ export async function fetchGitHubStars(repoFullName) {
     return null;
   }
 }
+
+export async function fetchGitHubRepo(repoFullName) {
+  if (!repoFullName) return null;
+  try {
+    const res = await fetch(
+      `${GITHUB_REST_ENDPOINT}/repos/${repoFullName}`,
+      { next: { revalidate: 3600 } }
+    );
+    if (!res.ok) return null;
+    const data = await res.json();
+    return {
+      description: data.description ?? null,
+      stars: data.stargazers_count ?? null,
+      updatedAt: data.pushed_at ?? null,
+      url: data.html_url ?? `https://github.com/${repoFullName}`,
+    };
+  } catch {
+    return null;
+  }
+}

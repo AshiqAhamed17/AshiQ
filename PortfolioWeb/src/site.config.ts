@@ -119,7 +119,7 @@ export const siteConfig = {
   nav: [
     { path: "/", name: "About" },
     { path: "/projects", name: "Projects" },
-    { path: "/audits", name: "Audits" },
+    { path: "/writeups", name: "Writeups" },
     { path: "/experience", name: "Experience" },
   ],
 
@@ -248,27 +248,49 @@ export const siteConfig = {
     description?: string;
   }>,
 
-  // ── Content: Audits ───────────────────────────────────────────────────────
-  //  Security reviews / audit contest entries, shown on the /audits page.
-  //  Add a real object per audit, e.g.:
-  //    {
-  //      project: "Some Protocol",
-  //      platform: "Code4rena",          // or "Sherlock", "Solo", "CTF", …
-  //      date: "2025",
-  //      description: "Reviewed the staking module; found a reentrancy bug.",
-  //      findings: "1 High · 2 Medium",  // optional summary
-  //      techstacks: ["Solidity", "Foundry"],
-  //      link: "https://link-to-report",  // optional
-  //    }
-  audits: [] as Array<{
-    project: string;
-    platform?: string;
-    date: string;
-    description: string;
-    findings?: string;
-    techstacks: string[];
-    link?: string;
-  }>,
+  // ── Content: Writeups ─────────────────────────────────────────────────────
+  //  Shown on the /writeups page — your web3 security showcase (audits + CTF
+  //  writeups). Two parts:
+  //
+  //  1. `repos` — the GitHub repos that hold everything. Each one is rendered
+  //     as a live card (description + star count fetched from GitHub), and
+  //     links straight to the repo. Add/remove repos here as you create them.
+  //
+  //  2. `entries` — OPTIONAL curated highlights. Leave empty and only the repo
+  //     cards show. Add an entry to spotlight one specific report/writeup,
+  //     e.g.:
+  //       {
+  //         title: "Reentrancy in XYZ Vault",
+  //         category: "Audit",             // "Audit" | "CTF"
+  //         source: "Solo review",         // or the CTF/platform name
+  //         date: "2025",
+  //         description: "Found a reentrancy bug in the withdraw path...",
+  //         techstacks: ["Solidity", "Foundry"],
+  //         link: "https://github.com/AshiqAhamed17/audits/blob/main/...",
+  //       }
+  writeups: {
+    repos: [
+      {
+        label: "Audits",
+        repo: "AshiqAhamed17/audits",
+        blurb: "Smart contract audit reports.",
+      },
+      {
+        label: "CTF Writeups",
+        repo: "AshiqAhamed17/web3-ctf-writeups",
+        blurb: "Exploit write-ups for Web3 security CTF challenges.",
+      },
+    ],
+    entries: [] as Array<{
+      title: string;
+      category: "Audit" | "CTF";
+      source?: string;
+      date: string;
+      description: string;
+      techstacks: string[];
+      link?: string;
+    }>,
+  },
 };
 
 export type SiteConfig = typeof siteConfig;
