@@ -297,49 +297,9 @@ export const siteConfig = {
     description?: string;
   }>,
 
-  // ── Content: Writeups ─────────────────────────────────────────────────────
-  //  Shown on the /writeups page — your web3 security showcase (audits + CTF
-  //  writeups). Two parts:
-  //
-  //  1. `repos` — the GitHub repos that hold everything. Each one is rendered
-  //     as a live card (description + star count fetched from GitHub), and
-  //     links straight to the repo. Add/remove repos here as you create them.
-  //
-  //  2. `entries` — OPTIONAL curated highlights. Leave empty and only the repo
-  //     cards show. Add an entry to spotlight one specific report/writeup,
-  //     e.g.:
-  //       {
-  //         title: "Reentrancy in XYZ Vault",
-  //         category: "Audit",             // "Audit" | "CTF"
-  //         source: "Solo review",         // or the CTF/platform name
-  //         date: "2025",
-  //         description: "Found a reentrancy bug in the withdraw path...",
-  //         techstacks: ["Solidity", "Foundry"],
-  //         link: "https://github.com/AshiqAhamed17/audits/blob/main/...",
-  //       }
-  writeups: {
-    repos: [
-      {
-        label: "Audits",
-        repo: "AshiqAhamed17/audits",
-        blurb: "Smart contract audit reports.",
-      },
-      {
-        label: "CTF Writeups",
-        repo: "AshiqAhamed17/web3-ctf-writeups",
-        blurb: "Exploit write-ups for Web3 security CTF challenges.",
-      },
-    ],
-    entries: [] as Array<{
-      title: string;
-      category: "Audit" | "CTF";
-      source?: string;
-      date: string;
-      description: string;
-      techstacks: string[];
-      link?: string;
-    }>,
-  },
+  // Writeups (audits + CTF) are no longer curated here — see
+  // `src/lib/writeups.ts`. Each entry there renders as a full page with the
+  // real report content pulled live from GitHub.
 };
 
 export type SiteConfig = typeof siteConfig;

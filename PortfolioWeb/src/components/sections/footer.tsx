@@ -6,18 +6,20 @@ import BoltIcon from "@/components/icons/bolt";
 import CloudSunIcon from "@/components/icons/cloud-sun";
 import SeikoWatchModal from "@/components/watch-modal";
 import IconTelescopeTripod from "@/components/icons/telescope-tripod";
-import { useViews } from "@/components/blog/views-context";
 import { siteConfig } from "@/site.config";
 
-const SITE_VISITORS_SLUG = "_site_visitors";
+// Visit https://<your-site>/?owner=1 once per browser/device to mark it as
+// yours — it's remembered in localStorage from then on, and the counter
+// switches to read-only (never increments) for that device.
+const OWNER_FLAG_KEY = "ashiq-portfolio-owner";
+const SESSION_COUNTED_KEY = "site-visit-counted";
 
 const Footer = () => {
   const [time, setTime] = useState<Date | null>(null);
   const [battery, setBattery] = useState<number | null>(null);
   const [location, setLocation] = useState<string | null>(null);
   const [weather, setWeather] = useState<string | null>(null);
-  const { getViews, incrementViews } = useViews();
-  const visitorCount = getViews(SITE_VISITORS_SLUG);
+  const [visitorCount, setVisitorCount] = useState<number | null>(null);
 
   useEffect(() => {
     const tick = () => setTime(new Date());
@@ -38,8 +40,23 @@ const Footer = () => {
   }, []);
 
   useEffect(() => {
-    incrementViews(SITE_VISITORS_SLUG);
-  }, [incrementViews]);
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("owner") === "1") {
+      localStorage.setItem(OWNER_FLAG_KEY, "1");
+    }
+
+    const isOwner = localStorage.getItem(OWNER_FLAG_KEY) === "1";
+    const alreadyCountedThisSession = sessionStorage.getItem(SESSION_COUNTED_KEY);
+    const readOnly = isOwner || !!alreadyCountedThisSession;
+
+    fetch(`/api/visitors${readOnly ? "?readOnly=1" : ""}`)
+      .then((res) => res.json())
+      .then((data) => {
+        if (typeof data.count === "number") setVisitorCount(data.count);
+        if (!readOnly) sessionStorage.setItem(SESSION_COUNTED_KEY, "1");
+      })
+      .catch(() => {});
+  }, []);
 
   useEffect(() => {
     fetch("/api/location")
