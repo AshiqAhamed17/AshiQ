@@ -36,7 +36,7 @@ const GitHubContributionGraph = ({ data = [], lifetimeTotal }: GitHubContributio
 
   return (
     <div className="relative">
-      <ContributionGraph data={data} fontSize={11} blockSize={10} blockMargin={3} totalCount={lifetimeTotal}>
+      <ContributionGraph data={data} fontSize={11} blockSize={9} blockMargin={2} totalCount={lifetimeTotal}>
         <div className="w-[calc(95vw-2rem)] overflow-x-auto md:w-auto md:overflow-hidden">
           <div className="min-w-[700px]">
             <ContributionGraphCalendar>

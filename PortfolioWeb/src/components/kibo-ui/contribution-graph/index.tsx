@@ -238,10 +238,12 @@ export const ContributionGraphBlock = ({
     <rect
       className={cn(
         'data-[level="0"]:fill-muted',
-        'data-[level="1"]:fill-muted-foreground/20',
-        'data-[level="2"]:fill-muted-foreground/40',
-        'data-[level="3"]:fill-muted-foreground/60',
-        'data-[level="4"]:fill-muted-foreground/80',
+        'data-[level="1"]:fill-[#9be9a8] dark:data-[level="1"]:fill-[#0e4429]',
+        'data-[level="2"]:fill-[#40c463] dark:data-[level="2"]:fill-[#006d32]',
+        'data-[level="3"]:fill-[#30a14e] dark:data-[level="3"]:fill-[#26a641]',
+        'data-[level="4"]:fill-[#216e39] dark:data-[level="4"]:fill-[#39d353]',
+        'data-[level="3"]:drop-shadow-[0_0_3px_rgba(38,166,65,0.65)] dark:data-[level="3"]:drop-shadow-[0_0_3px_rgba(38,166,65,0.55)]',
+        'data-[level="4"]:drop-shadow-[0_0_4px_rgba(33,110,57,0.8)] dark:data-[level="4"]:drop-shadow-[0_0_5px_rgba(57,211,83,0.85)]',
         className
       )}
       data-count={activity.count}
@@ -361,10 +363,10 @@ export const ContributionGraphLegend = ({
               className={cn(
                 "stroke-[1px] stroke-border",
                 'data-[level="0"]:fill-muted',
-                'data-[level="1"]:fill-muted-foreground/20',
-                'data-[level="2"]:fill-muted-foreground/40',
-                'data-[level="3"]:fill-muted-foreground/60',
-                'data-[level="4"]:fill-muted-foreground/80'
+                'data-[level="1"]:fill-[#9be9a8] dark:data-[level="1"]:fill-[#0e4429]',
+                'data-[level="2"]:fill-[#40c463] dark:data-[level="2"]:fill-[#006d32]',
+                'data-[level="3"]:fill-[#30a14e] dark:data-[level="3"]:fill-[#26a641]',
+                'data-[level="4"]:fill-[#216e39] dark:data-[level="4"]:fill-[#39d353]'
               )}
               data-level={level}
               height={blockSize}

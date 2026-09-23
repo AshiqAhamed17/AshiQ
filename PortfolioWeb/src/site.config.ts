@@ -40,6 +40,26 @@ export const siteConfig = {
     ],
   },
 
+  // ── Skills ────────────────────────────────────────────────────────────────
+  //  Shown on the home page, above Hackathons. Each key is a category label,
+  //  its value the list of skills under it — pulled straight from the resume.
+  skills: {
+    Languages: ["Solidity", "Rust", "C++", "TypeScript", "JavaScript", "Python", "Noir", "Circom", "Go"],
+    Blockchain: ["Ethereum", "EVM", "Smart Contracts", "DeFi", "ZK-SNARKs", "Zero-Knowledge Proofs", "SP1", "zkVMs", "Foundry"],
+    Development: ["Next.js", "React.js", "Node.js", "PostgreSQL", "SQLite", "AWS", "Git", "FastAPI", "Tokio"],
+  },
+
+  // ── Stats ─────────────────────────────────────────────────────────────────
+  //  A quick-scan credibility strip on the home page, right under the About Me
+  //  copy. Keep it to real, checkable numbers (from your resume/achievements) —
+  //  update as they change.
+  stats: [
+    { value: "1,516", label: "LeetCode Rating · 350+ solved" },
+    { value: "20+", label: "Security Writeups & Audits" },
+    { value: "3×", label: "ETHGlobal Hackathon Selections" },
+    { value: "8", label: "Projects Shipped" },
+  ],
+
   // ── Contact & URL ─────────────────────────────────────────────────────────
   contact: {
     email: "aashiq121205@gmail.com",
@@ -185,22 +205,46 @@ export const siteConfig = {
   ],
 
   // ── Content: Projects ─────────────────────────────────────────────────────
-  //  For a clickable card + GitHub star count, set `github: "owner/repo"` (the
-  //  FULL repo path — NOT just your username, or the link/stars break). If a
-  //  project has no repo yet, use `link: "https://..."` instead.
-  //  To show a preview image, drop it in /public/projects and set
-  //  `preview: "/projects/your-image.png"`. (Removed for now — those images
-  //  didn't exist yet, which showed broken thumbnails.)
+  //  For a clickable "Code" button + GitHub star count, set `github: "owner/repo"`
+  //  (the FULL repo path — NOT just your username, or the link/stars break).
+  //  Set `link` for a "Live" button pointing at a deployed site/demo. A project
+  //  can have either, both, or neither (a project with neither shows no buttons).
+  //  To show a thumbnail, drop the image in /public/project-imgs and set
+  //  `preview: "/project-imgs/your-image.png"`. No screenshot yet? Use
+  //  `statHighlight: { value: "194K/s", label: "..." }` instead for a
+  //  content-driven placeholder panel (see Parallax below).
   projects: [
     {
-      title: "ZK-AfterLife",
-      category: "Blockchain · Research · Zero-Knowledge Proofs",
+      title: "Obscura Protocol",
+      category: "Blockchain · Privacy · Prediction Markets",
       description:
-        "Build a Privacy first Crypto Inheritance protocol using Noir and Circom. Exploring zkSNARKs and zk-STARKs from first principles.",
-      techstacks: ["Noir", "Circom", "Rust", "Solidity", "zkSNARKs"],
-      status: "building",
-      github: "AshiqAhamed17/zk-afterlife",
-      link: "https://zkafterlife1711.vercel.app/",
+        "A privacy-preserving prediction market — positions stay shielded behind Noir circuits while an SP1 zkVM proof pipeline guarantees solvency before any payout unlocks.",
+      techstacks: ["Noir", "SP1 zkVM", "Solidity", "Chainlink CRE", "The Graph"],
+      status: "completed",
+      github: "AshiqAhamed17/obscura-protocol",
+      link: "https://obscura-markets.vercel.app/",
+      preview: "/project-imgs/obscura.png",
+    },
+    {
+      title: "ZK-AfterLife",
+      category: "Blockchain · Zero-Knowledge · Privacy",
+      description:
+        "A privacy-preserving crypto inheritance protocol — commit to a will and let beneficiaries claim after inactivity, without ever revealing contents, identities, or allocations on-chain.",
+      techstacks: ["Noir", "Solidity", "Foundry", "zk-SNARKs"],
+      status: "completed",
+      github: "AshiqAhamed17/ZK-AfterLife",
+      link: "https://zkafterlife1711.vercel.app/app",
+      preview: "/project-imgs/zk-afterlife.png",
+    },
+    {
+      title: "Parallax",
+      category: "Backend · Performance Engineering",
+      description:
+        "A low-latency Rust engine for live prediction-market data — sustains ~194K events/sec at sub-10µs compute latency, with a backtester for evaluating arbitrage strategies against history.",
+      techstacks: ["Rust", "Tokio", "HDRHistogram", "Criterion"],
+      status: "completed",
+      github: "AshiqAhamed17/Parallax",
+      statHighlight: { value: "194K/s", label: "events processed · sub-10µs latency" },
     },
     {
       title: "ZK-ExplorX",
@@ -209,9 +253,9 @@ export const siteConfig = {
         "ZK-explorX is a knowledge platform for exploring the ZK ecosystem (ZKsync, Starknet, Scroll, Polygon zkEVM, Linea, Aztec, Aleo, Mina, RISC Zero, SP1). It combines curated protocol research with live GitHub developer activity to answer the questions that actually matter to developers, researchers, and investors: which ecosystems are healthy, actively built, and worth your time?",
       techstacks: ["Next.js", "TypeScript", "Node.js", "Noir","Solidity"],
       status: "Building",
-      // TODO: replace with the real repo path, e.g. "AshiqAhamed17/zk-explorx"
       github: "AshiqAhamed17/zk-explorx",
-      link: "https://zklearn1711.vercel.app/",
+      link: "https://zk-explorx.vercel.app/",
+      preview: "/project-imgs/zk-explorx.png",
     },
     {
       title: "Ethereum & ZK Protocol Research",
@@ -231,6 +275,7 @@ export const siteConfig = {
       status: "completed",
       github: "AshiqAhamed17/tsender",
       link: "https://t-sender.vercel.app/",
+      preview: "/project-imgs/tsender.png",
     },
 
     {
@@ -282,6 +327,20 @@ export const siteConfig = {
         { text: " at ETHMumbai 2026." },
       ],
       techstacks: ["Solidity", "Rust", "Noir", "TypeScript"],
+      // link: "https://ethglobal.com/showcase/your-project",
+    },
+    {
+      title: "ETHGlobal ETHOnline 2026",
+      event: "ETHGlobal ETHOnline 2026",
+      year: "2026",
+      placement: "Participant",
+      college: "",
+      body: [
+        { text: "Built " },
+        { text: "a ZK-powered project", bold: true }, // TODO: describe what you built
+        { text: " at ETHGlobal ETHOnline." },
+      ],
+      techstacks: ["Solidity", "Noir", "TypeScript"], // TODO: update
       // link: "https://ethglobal.com/showcase/your-project",
     }
   ],

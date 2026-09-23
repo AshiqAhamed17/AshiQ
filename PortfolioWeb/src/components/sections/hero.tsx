@@ -15,7 +15,7 @@ import { GeistPixelSquare } from "geist/font/pixel";
 import GitHubContributionGraph from "./contribution-graph";
 import { CornerBrackets } from "@/components/ui/corner-brackets";
 import { TechBadge } from "@/lib/tech-icons";
-import { hackathons } from "@/constants";
+import { hackathons, skills, stats } from "@/constants";
 import { siteConfig, type SocialPlatform } from "@/site.config";
 
 const socialIcons: Record<SocialPlatform, React.ReactNode> = {
@@ -309,21 +309,21 @@ const Hero = ({ contributionData = [], lifetimeTotal = 0 }: HeroProps) => {
   }, []);
 
   return (
-    <div className="mx-auto flex flex-col gap-10 md:max-w-4xl">
+    <div className="mx-auto flex flex-col gap-14 md:max-w-4xl">
       <motion.div className="flex flex-col gap-3" {...fadeUp(0)}>
-        <p className="font-doto text-xs text-muted-foreground md:text-sm">
+        <p className="font-doto text-sm text-muted-foreground md:text-base">
           Hola I&apos;m <WaveEmoji />
         </p>
 
         <div className="flex flex-row items-center justify-between gap-4">
           <div className={`min-w-0 ${GeistPixelSquare.className}`}>
             <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-              <h1 className="text-2xl font-bold uppercase tracking-tight md:text-4xl">
+              <h1 className="text-3xl font-bold uppercase tracking-tight md:text-5xl">
                 Ashiq Ahamed
               </h1>
             </div>
 
-            <p className="mt-2 text-[11px] font-medium uppercase tracking-widest text-muted-foreground md:text-sm">
+            <p className="mt-2 text-xs font-medium uppercase tracking-widest text-muted-foreground md:text-base">
               {siteConfig.identity.tagline}
             </p>
           </div>
@@ -339,17 +339,33 @@ const Hero = ({ contributionData = [], lifetimeTotal = 0 }: HeroProps) => {
         </div>
       </motion.div>
 
-      <div className="space-y-8">
+      <div className="space-y-12">
         <motion.div {...fadeUp(0.15)}>
           <h5 className="mb-4 font-doto text-2xl font-medium md:text-3xl">
             About Me
           </h5>
-          <p className="text-xs font-space-mono md:text-base md:leading-relaxed text-muted-foreground">
+          <p className="text-sm font-space-mono leading-relaxed md:text-lg md:leading-relaxed text-muted-foreground">
             Hey there! I&apos;m a <strong className="font-semibold text-foreground">Computer Science student</strong> and software engineer focused on <strong className="font-semibold text-foreground">Blockchain &amp; Ethereum</strong>, <strong className="font-semibold text-foreground">Zero-Knowledge Proofs</strong>, and <strong className="font-semibold text-foreground">backend engineering</strong>.
           </p>
-          <p className="mt-4 text-xs font-space-mono md:text-base md:leading-relaxed text-muted-foreground">
+          <p className="mt-4 text-sm font-space-mono leading-relaxed md:text-lg md:leading-relaxed text-muted-foreground">
             Building deep expertise through <strong className="font-semibold text-foreground">ZK circuits</strong> (Noir &amp; Circom), <strong className="font-semibold text-foreground">protocol design</strong>, and real-world <strong className="font-semibold text-foreground">smart contract security research</strong> &mdash; alongside production backend work in <strong className="font-semibold text-foreground">Rust</strong>, APIs, and real-time systems. I&apos;m just as comfortable auditing a smart contract as I am shipping the backend behind a product.
           </p>
+        </motion.div>
+
+        <motion.div {...fadeUp(0.2)} className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+          {stats.map((stat) => (
+            <div
+              key={stat.label}
+              className="border border-black/8 bg-black/2 p-4 dark:border-white/8 dark:bg-white/3"
+            >
+              <p className="font-doto text-2xl font-medium text-foreground md:text-4xl">
+                {stat.value}
+              </p>
+              <p className="mt-1.5 font-space-mono text-[10px] leading-snug text-muted-foreground md:text-xs">
+                {stat.label}
+              </p>
+            </div>
+          ))}
         </motion.div>
 
         <motion.div {...fadeUp(0.25)}>
@@ -381,6 +397,26 @@ const Hero = ({ contributionData = [], lifetimeTotal = 0 }: HeroProps) => {
             data={contributionData}
             lifetimeTotal={lifetimeTotal}
           />
+        </motion.div>
+
+        <motion.div {...fadeUp(0.4)}>
+          <h5 className="mb-4 font-doto text-2xl font-medium md:text-3xl">
+            Skills
+          </h5>
+          <div className="space-y-6">
+            {Object.entries(skills).map(([category, items]) => (
+              <div key={category}>
+                <p className="mb-2.5 font-doto text-sm text-muted-foreground md:text-base">
+                  {category}
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {(items as string[]).map((skill) => (
+                    <TechBadge key={skill} name={skill} size="lg" />
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
         </motion.div>
 
         {hackathons.length > 0 && (

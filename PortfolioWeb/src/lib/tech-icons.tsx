@@ -134,14 +134,20 @@ const hexToRgba = (hex, alpha) => {
   return `rgba(${r}, ${g}, ${b}, ${alpha})`;
 };
 
-export const TechBadge = ({ name }) => {
+const SIZES = {
+  sm: { pad: "px-1 py-px md:px-1.5", text: "text-[8px] md:text-[9px]", icon: "h-2 w-2 md:h-2.5 md:w-2.5", gap: "gap-0.5" },
+  lg: { pad: "px-2 py-1 md:px-2.5 md:py-1.5", text: "text-[11px] md:text-sm", icon: "h-3 w-3 md:h-3.5 md:w-3.5", gap: "gap-1" },
+};
+
+export const TechBadge = ({ name, size = "sm" }: { name: string; size?: "sm" | "lg" }) => {
   const meta = TECH_META[name] ?? DEFAULT;
   const { Icon, color, adaptive } = meta;
+  const s = SIZES[size];
 
   if (adaptive) {
     return (
-      <span className="inline-flex items-center gap-0.5 rounded-sm border border-dashed border-black/15 bg-black/4 px-1 py-px text-[8px] text-foreground/80 dark:border-white/18 dark:bg-white/6 md:px-1.5 md:text-[9px]">
-        <Icon className="h-2 w-2 md:h-2.5 md:w-2.5" />
+      <span className={`inline-flex items-center ${s.gap} rounded-sm border border-dashed border-black/15 bg-black/4 ${s.pad} ${s.text} text-foreground/80 dark:border-white/18 dark:bg-white/6`}>
+        <Icon className={s.icon} />
         {name}
       </span>
     );
@@ -149,14 +155,14 @@ export const TechBadge = ({ name }) => {
 
   return (
     <span
-      className="inline-flex items-center gap-0.5 rounded-sm border border-dashed px-1 py-px text-[8px] font-medium md:px-1.5 md:text-[9px]"
+      className={`inline-flex items-center ${s.gap} rounded-sm border border-dashed ${s.pad} ${s.text} font-medium`}
       style={{
         backgroundColor: hexToRgba(color, 0.12),
         borderColor: hexToRgba(color, 0.35),
         color,
       }}
     >
-      <Icon className="h-2 w-2 md:h-2.5 md:w-2.5" style={{ color }} />
+      <Icon className={s.icon} style={{ color }} />
       {name}
     </span>
   );
