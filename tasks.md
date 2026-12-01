@@ -50,16 +50,23 @@ Legend: `[ ]` todo · `[~]` in progress · `[x]` done · `[?]` needs Ashiq's dec
 - [x] Checked at desktop and true 390px phone width (no sideways scroll)
 - [x] "deep dive →" links on project panes (§4)
 
-## 4. Deep pages `/work/[slug]`  ✓ built 2026-12-02 — waiting on Ashiq's claim review
+## 4. Deep pages `/work/[slug]`  ✓ done 2026-12-02
 - [x] Pull content from repos: QuietOdds (`docs/threat-model.md`, `lean/`), Parallax (`benchmarks/latency-report.md`), ZK-AfterLife (`context.md`, `newplan.md`, `Issues.md`)
 - [x] Build QuietOdds, Parallax, ZK-AfterLife pages (problem · how it works · design · trust model/numbers · proven/measured/tested/assumed · honest status · sources)
 - [x] Every claim links its source file; all 30 links verified via the GitHub API
 - [x] "deep dive →" links on project panes, palette entries, sitemap
 - [x] Corrected stale/overstated home-page claims found during research (see commit a66e316)
-- [?] Ashiq reviews the claims before the branch is merged
+- [x] Ashiq approved the repo-backed claims (2026-12-02)
 
-## 5. Writeups
-- [ ] Restyle `/writeups` and `/writeups/[slug]` in the new system
+## 5. Writeups  ✓ done 2026-12-02
+- [x] Restyle `/writeups` (audit + CTF log, counts computed from entries) and `/writeups/[slug]` (metadata header, report body, newer/older nav)
+- [x] Code highlighting from skin tokens; typed markdown components; lint fully clean (0 errors, 0 warnings)
+- [x] Removed unused Layout/Badge/MDX components and their deps
+- [ ] Ashiq: TSwap report lists two PuppyRaffle low findings (copy-paste in the source repo)
+
+## Also done 2026-12-02
+- [x] QuietOdds and Parallax screenshots on their project panes (Parallax bars moved to `./numbers`)
+- [x] Status bar: all-time contributions (`contribs · all time`) and LinkedIn followers (~3k, manual) instead of the 256-day total and CodeHawks rank
 
 ## 6. Themes
 - [ ] Dark (default)
