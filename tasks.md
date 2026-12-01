@@ -48,12 +48,15 @@ Legend: `[ ]` todo · `[~]` in progress · `[x]` done · `[?]` needs Ashiq's dec
 - [x] Command palette (⌘K, `/`): sections, projects, themes, copy email, resume/socials, "prove latest day"
 - [x] Skin-voiced toasts; skip-to-content link
 - [x] Checked at desktop and true 390px phone width (no sideways scroll)
-- [ ] "deep dive →" links on project panes, once §4 pages exist
+- [x] "deep dive →" links on project panes (§4)
 
-## 4. Deep pages `/work/[slug]`
-- [ ] Pull content from repos: QuietOdds (`docs/threat-model.md`, `lean/`), Parallax (`benchmarks/latency-report.md`), ZK-AfterLife (`context.md`)
-- [?] Ashiq reviews the list of claims before they ship
-- [ ] Build QuietOdds, Parallax, ZK-AfterLife pages
+## 4. Deep pages `/work/[slug]`  ✓ built 2026-12-02 — waiting on Ashiq's claim review
+- [x] Pull content from repos: QuietOdds (`docs/threat-model.md`, `lean/`), Parallax (`benchmarks/latency-report.md`), ZK-AfterLife (`context.md`, `newplan.md`, `Issues.md`)
+- [x] Build QuietOdds, Parallax, ZK-AfterLife pages (problem · how it works · design · trust model/numbers · proven/measured/tested/assumed · honest status · sources)
+- [x] Every claim links its source file; all 30 links verified via the GitHub API
+- [x] "deep dive →" links on project panes, palette entries, sitemap
+- [x] Corrected stale/overstated home-page claims found during research (see commit a66e316)
+- [?] Ashiq reviews the claims before the branch is merged
 
 ## 5. Writeups
 - [ ] Restyle `/writeups` and `/writeups/[slug]` in the new system
