@@ -57,6 +57,11 @@ export interface MainProject {
   tech: string[];
   links: ProjectLink[];
   preview?: string;
+  /**
+   * Headline facts quoted by the status bar, F1 timing tower and theme
+   * marquees. Claims from the repo, not live data; keep them in sync with it.
+   */
+  facts: { key: string; value: string }[];
   /** Second tab. `trust` → "trust-model", `numbers` → "numbers". */
   detail:
     | { tab: "trust-model"; rows: TrustRow[]; note?: string }
@@ -72,6 +77,9 @@ export interface SecondaryProject {
 }
 
 const GH = "https://github.com/AshiqAhamed17";
+
+/** Leaves in the contributions Merkle tree. Must be a power of two (depth 8). */
+export const MERKLE_DAYS = 256;
 
 export const siteConfig = {
   // ── Identity ──────────────────────────────────────────────────────────────
@@ -165,6 +173,10 @@ export const siteConfig = {
       hook: "The odds are public. Who's betting isn't.",
       why: "Every balance is a Poseidon note in a depth-20 tree. To bet or withdraw you prove you own a note and reveal only its nullifier. A v4 hook shields part of a swap in the same transaction, and a directional fee makes a one-block sandwich lose money. I wrote that last claim as a Lean 4 theorem instead of asserting it.",
       tech: ["Noir", "UltraHonk (in-browser)", "Solidity", "Uniswap v4 hooks", "Chainlink CRE", "Lean 4"],
+      facts: [
+        { key: "tests", value: "169" },
+        { key: "lean theorems", value: "4" },
+      ],
       links: [
         { label: "repo", href: `${GH}/quietodds` },
         { label: "live app", href: "https://quietodds.vercel.app" },
@@ -204,6 +216,11 @@ export const siteConfig = {
       hook: "Measured, not guessed.",
       why: "Every stage of the hot path is timed with HDRHistogram. A samply profile showed a heap allocation per event and SQL statements re-prepared on every write. Fixing both raised throughput 175%. A slow, obviously-correct reference engine checks the fast one on 10,000 generated cases.",
       tech: ["Rust", "Tokio", "HDRHistogram", "Criterion", "samply", "SQLite", "Parquet", "Polars"],
+      facts: [
+        { key: "throughput", value: "194K ev/s" },
+        { key: "gain", value: "+175%" },
+        { key: "tail", value: "84ms → 3.1ms" },
+      ],
       links: [
         { label: "repo", href: `${GH}/Parallax` },
         { label: "latency report", href: `${GH}/Parallax/blob/main/benchmarks/latency-report.md` },
@@ -241,6 +258,10 @@ export const siteConfig = {
       hook: "A will nobody can read until it matters.",
       why: "You commit to a will while you're alive. Stop sending heartbeats and a grace period and a veto window start. Then an heir proves, in the browser, that the hidden shares sum correctly and that they're in the committed tree. The chain never learns who inherits what.",
       tech: ["Noir", "UltraHonk", "Solidity", "Foundry (unit + fuzz)", "Poseidon", "Base / Ethereum Sepolia"],
+      facts: [
+        { key: "proof", value: "verified on-chain" },
+        { key: "heirs", value: "≤ 8" },
+      ],
       links: [
         { label: "repo", href: `${GH}/ZK-AfterLife` },
         { label: "live app", href: "https://zkafterlife1711.vercel.app/app" },
@@ -270,12 +291,12 @@ export const siteConfig = {
     {
       title: "ZK-ExplorX",
       blurb: "A map of the ZK ecosystem with live GitHub activity and in-browser proving.",
-      href: `${GH}/zk-explorx`,
+      href: `${GH}/ZK-explorX`,
     },
     {
       title: "TSender",
       blurb: "ERC-20 airdrop hand-written in Huff. About 25% less gas per recipient.",
-      href: `${GH}/tsender`,
+      href: `${GH}/TSender`,
     },
     {
       title: "ZK-mixer",
@@ -285,7 +306,8 @@ export const siteConfig = {
     {
       title: "Obscura Protocol",
       blurb: "Private prediction market. SP1 proves solvency before payouts unlock. ETHOnline 2026.",
-      href: `${GH}/obscura-protocol`,
+      // The repo isn't public under this account yet; link the live app.
+      href: "https://obscura-markets.vercel.app/",
     },
   ] satisfies SecondaryProject[],
 
