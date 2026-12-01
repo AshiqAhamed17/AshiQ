@@ -158,13 +158,20 @@ export default function ProjectPane({
               </div>
             </div>
             <div className="min-w-0 self-center">
-              {p.bars ? (
-                <Bars bars={p.bars} />
-              ) : p.preview ? (
+              {p.preview ? (
                 <figure className="m-0 border border-line bg-panel-2">
-                  <figcaption className="px-2.5 py-1.5 text-xs text-dim">ls shots/ · {p.slug}.png</figcaption>
-                  <Image src={p.preview} alt={`${p.title} screenshot`} width={1470} height={841} sizes="(min-width: 768px) 480px, 100vw" className="block h-auto w-full" />
+                  <figcaption className="px-2.5 py-1.5 text-xs text-dim">ls shots/ · {p.preview.src.split("/").pop()}</figcaption>
+                  <Image
+                    src={p.preview.src}
+                    alt={`${p.title} screenshot`}
+                    width={p.preview.width}
+                    height={p.preview.height}
+                    sizes="(min-width: 768px) 480px, 100vw"
+                    className="block h-auto w-full"
+                  />
                 </figure>
+              ) : p.bars ? (
+                <Bars bars={p.bars} />
               ) : (
                 <div className="border border-dashed border-line p-4">
                   <p className="mb-3 text-xs text-dim">trust model at a glance</p>
@@ -176,7 +183,8 @@ export default function ProjectPane({
         )}
 
         {tab === 1 && (
-          <div className="min-w-0 md:col-span-2">
+          <div className="grid min-w-0 gap-7 md:col-span-2">
+            {p.bars && <Bars bars={p.bars} />}
             <TrustTable rows={p.detail.rows} />
             {"note" in p.detail && p.detail.note && <p className="mt-4 mb-0 max-w-[70ch] font-sans text-[13px] leading-[1.6] text-mute">{p.detail.note}</p>}
           </div>

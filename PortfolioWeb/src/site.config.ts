@@ -56,7 +56,8 @@ export interface MainProject {
   why: string;
   tech: string[];
   links: ProjectLink[];
-  preview?: string;
+  /** Screenshot in /public with its pixel size (for layout without shift). */
+  preview?: { src: string; width: number; height: number };
   /**
    * Headline facts quoted by the status bar, F1 timing tower and theme
    * marquees. Claims from the repo, not live data; keep them in sync with it.
@@ -118,6 +119,12 @@ export const siteConfig = {
     username: "AshiqAhamed17",
     url: GH,
   },
+
+  /**
+   * LinkedIn has no public API for follower counts; update by hand.
+   * Shown in the status bar.
+   */
+  linkedinFollowers: "~3k",
 
   socials: [
     { label: "github", url: GH },
@@ -182,6 +189,7 @@ export const siteConfig = {
         { label: "live app", href: "https://quietodds.vercel.app" },
         { label: "threat model", href: `${GH}/quietodds/blob/main/docs/threat-model.md` },
       ],
+      preview: { src: "/project-imgs/quietodds.jpg", width: 1600, height: 914 },
       detail: {
         tab: "trust-model",
         rows: [
@@ -225,6 +233,7 @@ export const siteConfig = {
         { label: "repo", href: `${GH}/Parallax` },
         { label: "latency report", href: `${GH}/Parallax/blob/main/benchmarks/latency-report.md` },
       ],
+      preview: { src: "/project-imgs/parallax.jpg", width: 1600, height: 838 },
       detail: {
         tab: "numbers",
         rows: [
@@ -266,7 +275,7 @@ export const siteConfig = {
         { label: "repo", href: `${GH}/ZK-AfterLife` },
         { label: "live app", href: "https://zkafterlife1711.vercel.app/app" },
       ],
-      preview: "/project-imgs/zk-afterlife.png",
+      preview: { src: "/project-imgs/zk-afterlife.png", width: 2940, height: 1682 },
       detail: {
         tab: "trust-model",
         rows: [
