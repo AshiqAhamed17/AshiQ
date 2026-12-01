@@ -23,25 +23,29 @@ Legend: `[ ]` todo · `[~]` in progress · `[x]` done · `[?]` needs Ashiq's dec
 - [x] Also fixed: robots.txt pointed at another person's domain; site URL pointed at GitHub instead of the portfolio; ESLint config crashed on load
 - [ ] Leftover lint errors (`any` types) in `src/lib/github.ts`, `src/app/writeups/[slug]/page.tsx`, `src/components/blog/mdx-components.tsx`; these files get rewritten in §2 and §5
 
-## 2. Data-driven pieces (real data, never hard-coded)
-- [ ] GitHub contributions → Merkle tree leaves (last 256 days), labelled `merkle(github contributions)`
-- [ ] Merkle root, total contributions (12 mo) and 60-day sparkline in the status bar, computed from the same data
-- [ ] Repo stats where useful (stars, last push) from the GitHub API
-- [ ] Theme marquees built from the same live numbers (contribs, root, writeups count, ETHGlobal count)
-- [ ] Writeups list stays sourced live from GitHub (`src/lib/writeups.ts`)
-- [ ] Graceful fallback when `GITHUB_TOKEN` or the API is unavailable
+## 2. Data-driven pieces (real data, never hard-coded)  ✓ done 2026-12-01
+- [x] GitHub contributions → Merkle tree leaves (last 256 days), labelled `merkle(github contributions)`
+- [x] Real SHA-256 tree (Web Crypto): server computes the root, the visitor's browser re-verifies proofs with the same code (`src/lib/merkle.ts`, tested)
+- [x] Merkle root, contribution total and 60-day sparkline in the status bar, computed from the same data (labelled `contribs · 256d` so the window matches the tree)
+- [x] Repo stars + last push for the main projects; public repo and follower counts (one GraphQL request, cached 1h)
+- [x] Theme marquees built from the same live numbers + config facts (`src/lib/marquee.ts`, tested)
+- [x] Finding counts (reports / high / medium) computed from `src/lib/writeups.ts`
+- [x] Writeups list stays sourced live from GitHub (`src/lib/writeups.ts`)
+- [x] Graceful fallback when `GITHUB_TOKEN` or the API is unavailable ("github unavailable", "—", never fake zeros); tested by building without the token
+- [x] `?skin=redbull` style links open the site in a skin
+- [?] Obscura's GitHub repo isn't public under AshiqAhamed17 (404); it links the live app until Ashiq shares the repo URL
 
 ## 3. Home page
 - [ ] Top bar: wordmark, nav, theme picker, ⌘K button
 - [ ] Hero: typed `whoami` prompt, name, tagline, lede, minimal sub-line, CTAs, live IST clock
-- [ ] Merkle proof explorer: hover path, click → inclusion proof (sibling hashes), verify animation, keyboard support, commit bars + month ticks, idle pulses
+- [x] Merkle proof explorer: hover path, click → inclusion proof (sibling hashes), verify animation, keyboard support, commit bars + month ticks, idle pulses (built in §2)
 - [ ] Projects: QuietOdds, Parallax, ZK-AfterLife as tabbed panes (overview / trust-model or numbers / flow)
 - [ ] Also built: ZK-ExplorX, TSender, ZK-mixer, Obscura
 - [ ] findings.log with severity filter
 - [ ] Experience (Bipolar Factory, Hooman Digital, education) + hackathons table
 - [ ] Private witness (open questions)
 - [ ] Contact (subtle availability line)
-- [ ] Status bar footer (fixed on desktop, static on mobile)
+- [x] Status bar footer (fixed on desktop, static on mobile) (built in §2)
 - [ ] Command palette (⌘K, `/`)
 
 ## 4. Deep pages `/work/[slug]`
@@ -58,7 +62,7 @@ Legend: `[ ]` todo · `[~]` in progress · `[x]` done · `[?]` needs Ashiq's dec
 - [ ] Wolf of Wall Street: money green + gold, Bodoni headlines, stock-ticker marquee
 - [ ] Red Bull F1 (full fan mode): navy/red/yellow livery, carbon texture, skewed Titillium italics, giant #1 watermark + livery sash, "RED BULL RACING · max #1" fan tag, start-lights intro, rev lights that fill with scroll (limiter flash at 100%), DRS indicator that opens on fast scroll, projects as a timing tower, sections renamed SECTOR 1/2/3 · PIT WALL · CHEQUERED FLAG, chequered borders, purple racing line + chequered flag on the Merkle root, tyre-compound status dots, race-control marquee with Max lines, team-radio toasts
 - [ ] JARVIS (Avengers): cyan HUD, corner brackets, scanlines, boot-log intro, arc-reactor rings around the Merkle root, diagnostics marquee
-- [ ] Each themed skin's marquee built from live data (see §2)
+- [x] Each themed skin's marquee built from live data (see §2)
 
 ## 7. Polish & ship
 - [ ] Mobile pass (single column, status bar static, Merkle scales down)
