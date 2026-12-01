@@ -78,7 +78,7 @@ Legend: `[ ]` todo · `[~]` in progress · `[x]` done · `[?]` needs Ashiq's dec
 - [x] Intros only on a visitor's pick (not on restore) and skipped with reduced motion
 - [ ] Ashiq: click through the intros in a real browser (headless screenshots can't trigger them)
 
-## 7. Polish & ship
+## 7. Polish & ship  ✓ live 2026-12-02 at https://ashqq.vercel.app
 - [x] Fix intermittent "Module not found … next/font/google" build error: fonts self-hosted with next/font/local (2026-12-02)
 - [x] Mobile pass (single column, status bar static, Merkle scales down; checked redbull + jarvis at 390px)
 - [x] Contrast: every text token passes WCAG AA (4.5:1) on every surface in all five skins
@@ -88,6 +88,7 @@ Legend: `[ ]` todo · `[~]` in progress · `[x]` done · `[?]` needs Ashiq's dec
 - [x] `next build` + lint (0/0) + tests (11/11)
 - [x] README rewritten for this site
 - [x] Vercel preview builds on every push to `redesign`
-- [ ] **Blocked:** Vercel's `GITHUB_TOKEN` (Production + Preview) is an 11-character placeholder that GitHub rejects (401), so the deployed site shows "github unavailable". Needs a fresh read-only token added to Vercel.
-- [ ] Ashiq reviews the preview, then merge `redesign` → `main` (production)
-- [ ] After launch: rotate the token pasted in chat on 2026-12-02; update `linkedinFollowers` when it changes
+- [x] Vercel `GITHUB_TOKEN` (Production + Preview) was failing, so deployments showed "github unavailable"; updated in place with the token Ashiq provided, preview verified live
+- [x] `redesign` fast-forwarded into `main` and deployed to production; smoke-tested all routes, live data confirmed
+- [ ] Rotate the GitHub token pasted in chat on 2026-12-02 (it's now in Vercel and .env.local): create a fresh read-only token, then `vercel env update GITHUB_TOKEN --environment production` and update .env.local
+- [ ] Update `linkedinFollowers` in site.config.ts when it changes
