@@ -1,0 +1,66 @@
+# Portfolio Redesign — Tasks
+
+Living checklist for the `PortfolioWeb/` rebuild.
+Design: `docs/superpowers/specs/2026-12-01-portfolio-redesign-design.md`
+Approved mockup: https://claude.ai/artifact/SCV9dpwp1dniU69kC4b8An (direction A, "Console")
+
+Legend: `[ ]` todo · `[~]` in progress · `[x]` done · `[?]` needs Ashiq's decision
+
+## 0. Decisions & setup
+- [x] Gitignore `Ash/` and `Design/` at repo root
+- [x] Direction: hybrid, console style (A)
+- [x] Deep project pages written from repo content; Ashiq reviews every claim
+- [x] Themes: 5 total (Dark default, Light, Wolf of Wall Street, Red Bull F1, JARVIS)
+- [ ] Final sign-off on the design doc → write the build plan
+
+## 1. Foundation
+- [ ] Strip old look: pixel fonts (Doto, Geist Pixel, Press Start, Space Mono, Cera), 👋, haptics, click sounds, social hover cards, Porsche avatar, skills badge wall, floating pill nav
+- [ ] Remove unused routes: `/blogs`, `/newsletter`, `/research`, `/hackathons`; redirect `/projects` → `/#projects`, `/experience` → `/#experience`
+- [ ] Remove unused API routes and dependencies
+- [ ] New fonts: JetBrains Mono (chrome / data) + IBM Plex Sans (prose)
+- [ ] Theme system: tokens per skin, dark by default regardless of OS, choice remembered per visitor, no flash on load
+- [ ] Rewrite `site.config.ts` content model (projects with tabs / trust model / flow / metrics, experience, hackathons, open questions, contact)
+
+## 2. Data-driven pieces (real data, never hard-coded)
+- [ ] GitHub contributions → Merkle tree leaves (last 256 days), labelled `merkle(github contributions)`
+- [ ] Merkle root, total contributions (12 mo) and 60-day sparkline in the status bar, computed from the same data
+- [ ] Repo stats where useful (stars, last push) from the GitHub API
+- [ ] Theme marquees built from the same live numbers (contribs, root, writeups count, ETHGlobal count)
+- [ ] Writeups list stays sourced live from GitHub (`src/lib/writeups.ts`)
+- [ ] Graceful fallback when `GITHUB_TOKEN` or the API is unavailable
+
+## 3. Home page
+- [ ] Top bar: wordmark, nav, theme picker, ⌘K button
+- [ ] Hero: typed `whoami` prompt, name, tagline, lede, minimal sub-line, CTAs, live IST clock
+- [ ] Merkle proof explorer: hover path, click → inclusion proof (sibling hashes), verify animation, keyboard support, commit bars + month ticks, idle pulses
+- [ ] Projects: QuietOdds, Parallax, ZK-AfterLife as tabbed panes (overview / trust-model or numbers / flow)
+- [ ] Also built: ZK-ExplorX, TSender, ZK-mixer, Obscura
+- [ ] findings.log with severity filter
+- [ ] Experience (Bipolar Factory, Hooman Digital, education) + hackathons table
+- [ ] Private witness (open questions)
+- [ ] Contact (subtle availability line)
+- [ ] Status bar footer (fixed on desktop, static on mobile)
+- [ ] Command palette (⌘K, `/`)
+
+## 4. Deep pages `/work/[slug]`
+- [ ] Pull content from repos: QuietOdds (`docs/threat-model.md`, `lean/`), Parallax (`benchmarks/latency-report.md`), ZK-AfterLife (`context.md`)
+- [?] Ashiq reviews the list of claims before they ship
+- [ ] Build QuietOdds, Parallax, ZK-AfterLife pages
+
+## 5. Writeups
+- [ ] Restyle `/writeups` and `/writeups/[slug]` in the new system
+
+## 6. Themes
+- [ ] Dark (default)
+- [ ] Light
+- [ ] Wolf of Wall Street: money green + gold, Bodoni headlines, stock-ticker marquee
+- [ ] Red Bull F1 (full fan mode): navy/red/yellow livery, carbon texture, skewed Titillium italics, giant #1 watermark + livery sash, "RED BULL RACING · max #1" fan tag, start-lights intro, rev lights that fill with scroll (limiter flash at 100%), DRS indicator that opens on fast scroll, projects as a timing tower, sections renamed SECTOR 1/2/3 · PIT WALL · CHEQUERED FLAG, chequered borders, purple racing line + chequered flag on the Merkle root, tyre-compound status dots, race-control marquee with Max lines, team-radio toasts
+- [ ] JARVIS (Avengers): cyan HUD, corner brackets, scanlines, boot-log intro, arc-reactor rings around the Merkle root, diagnostics marquee
+- [ ] Each themed skin's marquee built from live data (see §2)
+
+## 7. Polish & ship
+- [ ] Mobile pass (single column, status bar static, Merkle scales down)
+- [ ] `prefers-reduced-motion`, keyboard focus, contrast in every theme
+- [ ] SEO metadata, JSON-LD, sitemap, new OG image
+- [ ] `next build` + lint clean, Lighthouse check
+- [ ] Deploy preview → Ashiq review → production
