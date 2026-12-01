@@ -126,6 +126,7 @@
 
   html {
     background: var(--bg);
+    scroll-behavior: smooth;
   }
 
   body {
@@ -199,6 +200,33 @@
   }
   [data-skin="f1"] .status-value[data-sector="y"] {
     color: var(--rb-yellow);
+  }
+}
+
+@layer components {
+  .caret {
+    animation: caret-blink 1s step-end infinite;
+  }
+  .bar-grow {
+    animation: bar-grow 1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  /* Skin-only extras are hidden by default; each skin opts in (tasks.md §6). */
+  .tyre,
+  .flagbar {
+    display: none;
+  }
+}
+
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes bar-grow {
+  from {
+    width: 0;
   }
 }
 
