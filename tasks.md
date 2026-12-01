@@ -34,18 +34,21 @@ Legend: `[ ]` todo · `[~]` in progress · `[x]` done · `[?]` needs Ashiq's dec
 - [x] Graceful fallback when `GITHUB_TOKEN` or the API is unavailable ("github unavailable", "—", never fake zeros); tested by building without the token
 - [x] `?skin=redbull` style links open the site in a skin
 
-## 3. Home page
-- [ ] Top bar: wordmark, nav, theme picker, ⌘K button
-- [ ] Hero: typed `whoami` prompt, name, tagline, lede, minimal sub-line, CTAs, live IST clock
+## 3. Home page  ✓ done 2026-12-01
+- [x] Top bar: wordmark, nav, theme picker, ⌘K button (shared by every page via the root layout)
+- [x] Hero: typed `whoami` prompt, name, tagline, lede, minimal sub-line, CTAs, live IST clock
 - [x] Merkle proof explorer: hover path, click → inclusion proof (sibling hashes), verify animation, keyboard support, commit bars + month ticks, idle pulses (built in §2)
-- [ ] Projects: QuietOdds, Parallax, ZK-AfterLife as tabbed panes (overview / trust-model or numbers / flow)
-- [ ] Also built: ZK-ExplorX, TSender, ZK-mixer (Obscura dropped: QuietOdds is its successor)
-- [ ] findings.log with severity filter
-- [ ] Experience (Bipolar Factory, Hooman Digital, education) + hackathons table
-- [ ] Private witness (open questions)
-- [ ] Contact (subtle availability line)
+- [x] Projects: QuietOdds, Parallax, ZK-AfterLife as tabbed panes (overview / trust-model or numbers / flow) with live stars + last push
+- [x] Also built: ZK-ExplorX, TSender, ZK-mixer
+- [x] findings.log derived from `writeups.ts`, with severity filter
+- [x] Experience (Bipolar Factory, Hooman Digital, education) + hackathons table
+- [x] Private witness (open questions)
+- [x] Contact (subtle availability line)
 - [x] Status bar footer (fixed on desktop, static on mobile) (built in §2)
-- [ ] Command palette (⌘K, `/`)
+- [x] Command palette (⌘K, `/`): sections, projects, themes, copy email, resume/socials, "prove latest day"
+- [x] Skin-voiced toasts; skip-to-content link
+- [x] Checked at desktop and true 390px phone width (no sideways scroll)
+- [ ] "deep dive →" links on project panes, once §4 pages exist
 
 ## 4. Deep pages `/work/[slug]`
 - [ ] Pull content from repos: QuietOdds (`docs/threat-model.md`, `lean/`), Parallax (`benchmarks/latency-report.md`), ZK-AfterLife (`context.md`)
