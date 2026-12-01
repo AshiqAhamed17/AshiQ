@@ -3,6 +3,7 @@ import Script from "next/script";
 import type { Metadata, Viewport } from "next";
 import CommandPalette from "@/components/command-palette";
 import Marquee from "@/components/marquee";
+import SkinExtras from "@/components/skin-extras";
 import StatusBar from "@/components/status-bar";
 import Toaster from "@/components/toaster";
 import TopBar from "@/components/top-bar";
@@ -87,6 +88,14 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             lifetime: live.lifetime,
             sparkline: live.sparkline,
             ethglobal: live.ethglobal,
+          }}
+        />
+        <SkinExtras
+          data={{
+            root: live.root,
+            throughput: siteConfig.projects.find((p) => p.slug === "parallax")?.facts.find((f) => f.key === "throughput")?.value ?? "—",
+            threatModels: siteConfig.projects.filter((p) => p.detail.tab === "trust-model").length,
+            name: siteConfig.identity.name,
           }}
         />
         <CommandPalette />

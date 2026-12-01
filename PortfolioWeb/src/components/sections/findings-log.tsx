@@ -29,7 +29,7 @@ export default function FindingsLog({ rows }: { rows: FindingRow[] }) {
   const shown = rows.filter((r) => filter === "all" || r.level === filter);
 
   return (
-    <div className="border border-line bg-panel text-[13px]">
+    <div className="hud-panel border border-line bg-panel text-[13px]">
       <div role="group" aria-label="Filter findings" className="flex flex-wrap gap-1.5 border-b border-line px-4 py-2.5">
         {filters.map((f) => (
           <button

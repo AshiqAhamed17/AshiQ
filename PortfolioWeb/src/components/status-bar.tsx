@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { useSkin } from "@/components/skin-picker";
 import { SKINS } from "@/lib/skins";
 import { siteConfig } from "@/site.config";
@@ -18,8 +19,34 @@ export interface StatusData {
  * root of the last 256 days, and the 60-day sparkline. Sector colours apply
  * in the f1 skin.
  */
+/** F1 only: DRS opens while you scroll fast, closes when you ease off. */
+function useDrs(enabled: boolean) {
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    if (!enabled) return;
+    let last = window.scrollY;
+    let timer: ReturnType<typeof setTimeout>;
+    const onScroll = () => {
+      const v = Math.abs(window.scrollY - last);
+      last = window.scrollY;
+      if (v > 40) {
+        setOpen(true);
+        clearTimeout(timer);
+        timer = setTimeout(() => setOpen(false), 700);
+      }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      clearTimeout(timer);
+    };
+  }, [enabled]);
+  return enabled && open;
+}
+
 export default function StatusBar({ data }: { data: StatusData }) {
   const skin = useSkin();
+  const drs = useDrs(skin === "f1");
   const live = data.source === "github";
   const max = Math.max(1, ...data.sparkline);
   const { identity, security, linkedinFollowers } = siteConfig;
@@ -45,6 +72,18 @@ export default function StatusBar({ data }: { data: StatusData }) {
             </b>
           </div>
         ))}
+        {skin === "f1" && (
+          <div className="shrink-0">
+            <small className="block text-[10px] tracking-[0.12em] text-dim uppercase">drs</small>
+            <b
+              className={`border px-2 py-px font-[family-name:var(--font-titillium)] text-[13px] font-black tracking-[0.1em] italic ${
+                drs ? "border-proven bg-proven text-[#05130c] shadow-[0_0_12px_var(--proven)]" : "border-line text-dim"
+              }`}
+            >
+              {drs ? "DRS OPEN" : "DRS"}
+            </b>
+          </div>
+        )}
         {live && (
           <div
             className="ml-auto hidden h-[22px] items-end gap-px md:flex"
