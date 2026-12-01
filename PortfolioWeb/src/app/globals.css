@@ -218,6 +218,46 @@
   }
 }
 
+/* Syntax highlighting for report code blocks (rehype-highlight / hljs classes), from skin tokens. */
+@layer components {
+  .md-pre code.hljs {
+    background: transparent;
+    padding: 0;
+    color: var(--soft);
+  }
+  .md-pre .hljs-comment,
+  .md-pre .hljs-quote {
+    color: var(--dim);
+    font-style: italic;
+  }
+  .md-pre .hljs-keyword,
+  .md-pre .hljs-selector-tag,
+  .md-pre .hljs-built_in,
+  .md-pre .hljs-type {
+    color: var(--hidden);
+  }
+  .md-pre .hljs-string,
+  .md-pre .hljs-regexp,
+  .md-pre .hljs-addition {
+    color: var(--proven);
+  }
+  .md-pre .hljs-number,
+  .md-pre .hljs-literal,
+  .md-pre .hljs-symbol {
+    color: var(--trusted);
+  }
+  .md-pre .hljs-title,
+  .md-pre .hljs-function .hljs-title,
+  .md-pre .hljs-attr,
+  .md-pre .hljs-property {
+    color: var(--public);
+  }
+  .md-pre .hljs-deletion,
+  .md-pre .hljs-meta {
+    color: var(--sev);
+  }
+}
+
 @keyframes caret-blink {
   50% {
     opacity: 0;

@@ -1,141 +1,101 @@
 import Link from "next/link";
-import Layout from "@/components/layout/layout";
-import { writeupEntries, type Severity } from "@/lib/writeups";
+import SectionHeading from "@/components/sections/section-heading";
+import { SeverityChips } from "@/components/severity";
 import { buildMetadata } from "@/lib/metadata";
-import { Badge } from "@/components/ui/badge";
-import { ArrowUpRight } from "lucide-react";
+import { writeupEntries, type WriteupEntry } from "@/lib/writeups";
+import { siteConfig } from "@/site.config";
 
 export const metadata = buildMetadata({
   title: "Writeups",
-  description:
-    "Smart contract audit reports and Web3 CTF writeups by Ashiq Ahamed.",
+  description: "Smart-contract audit reports and Web3 CTF writeups by Ashiq Ahamed, rendered from the original reports on GitHub.",
   path: "/writeups",
 });
 
-const severityStyles: Record<Severity, string> = {
-  high: "border-transparent bg-rose-500/15 text-rose-600 dark:text-rose-400",
-  medium: "border-transparent bg-amber-500/15 text-amber-600 dark:text-amber-400",
-  low: "border-transparent bg-yellow-500/15 text-yellow-700 dark:text-yellow-400",
-  info: "border-transparent bg-sky-500/15 text-sky-600 dark:text-sky-400",
-  gas: "border-transparent bg-violet-500/15 text-violet-600 dark:text-violet-400",
-};
-
-const severityLabel: Record<Severity, string> = {
-  high: "High",
-  medium: "Med",
-  low: "Low",
-  info: "Info",
-  gas: "Gas",
-};
-
-const SeverityBadges = ({ severities }: { severities?: Partial<Record<Severity, number>> }) => {
-  if (!severities) return null;
-  const order: Severity[] = ["high", "medium", "low", "info", "gas"];
+function Entry({ w }: { w: WriteupEntry }) {
   return (
-    <div className="flex flex-wrap gap-1.5">
-      {order
-        .filter((s) => severities[s])
-        .map((s) => (
-          <Badge key={s} variant="default" className={`${severityStyles[s]} text-[10px]`}>
-            {severities[s]} {severityLabel[s]}
-          </Badge>
-        ))}
-    </div>
-  );
-};
-
-const WriteupCard = ({ entry, index }: { entry: (typeof writeupEntries)[number]; index: number }) => (
-  <Link
-    href={`/writeups/${entry.slug}`}
-    className="group flex flex-col gap-3 rounded-lg border border-black/8 bg-black/2 p-4 transition-colors hover:bg-black/4 dark:border-white/8 dark:bg-white/3 dark:hover:bg-white/5 md:p-5"
-    style={{ animationDelay: `${index * 60}ms` }}
-  >
-    <div className="flex flex-wrap items-start justify-between gap-2">
-      <div>
-        <h3 className="text-sm font-bold md:text-base">{entry.title}</h3>
-        <p className="mt-0.5 text-[10px] font-medium text-muted-foreground md:text-xs">
-          {entry.platform}
+    <li className="group relative grid gap-x-6 gap-y-3 border-b border-line px-5 py-5 last:border-0 md:grid-cols-[150px_minmax(0,1fr)] md:px-6">
+      <div className="text-xs text-dim">
+        <p className="m-0 tabular-nums">{w.date}</p>
+        <p className="m-0 mt-1">{w.platform}</p>
+      </div>
+      <div className="min-w-0">
+        <h3 className="m-0 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[15px] font-medium">
+          <Link href={`/writeups/${w.slug}`} className="after:absolute after:inset-0 group-hover:underline">
+            {w.title}
+          </Link>
+          <SeverityChips severities={w.severities} />
+        </h3>
+        <p className="mt-2 mb-0 max-w-[72ch] font-sans text-sm leading-[1.65] text-mute">{w.summary}</p>
+        {w.highlight && <p className="mt-3 mb-0 max-w-[72ch] border-l-2 border-sev/50 pl-3 font-sans text-[13.5px] leading-[1.6] text-soft">{w.highlight}</p>}
+        <p className="mt-3 mb-0 text-xs text-dim">
+          {w.techstacks.join(" · ")} <span className="text-mute group-hover:text-foreground">· read report →</span>
         </p>
       </div>
-      <span className="shrink-0 font-sans text-[10px] text-muted-foreground md:text-xs">
-        {entry.date}
-      </span>
-    </div>
+    </li>
+  );
+}
 
-    <p className="font-sans text-xs leading-relaxed text-muted-foreground md:text-sm">
-      {entry.summary}
-    </p>
-
-    {entry.highlight && (
-      <p className="border-l-2 border-black/10 pl-3 font-sans text-[11px] italic leading-relaxed text-muted-foreground/90 dark:border-white/10 md:text-xs">
-        {entry.highlight}
-      </p>
-    )}
-
-    <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-1">
-      <div className="flex flex-wrap gap-1.5">
-        {entry.techstacks.map((tech) => (
-          <Badge key={tech} variant="secondary" className="text-[10px]">
-            {tech}
-          </Badge>
-        ))}
-      </div>
-      <SeverityBadges severities={entry.severities} />
-    </div>
-
-    <span className="inline-flex w-fit items-center gap-0.5 font-sans text-[10px] text-muted-foreground transition-colors group-hover:text-foreground md:text-xs">
-      Read full report <ArrowUpRight className="h-3 w-3" />
-    </span>
-  </Link>
-);
-
-const Writeups = () => {
-  const audits = writeupEntries.filter((w) => w.category === "Audit");
-  const ctf = writeupEntries.filter((w) => w.category === "CTF");
+export default function WriteupsPage() {
+  const { security } = siteConfig;
+  const byDate = [...writeupEntries].sort((a, b) => b.date.localeCompare(a.date));
+  const audits = byDate.filter((w) => w.category === "Audit");
+  const ctf = byDate.filter((w) => w.category === "CTF");
+  const count = (k: "high" | "medium") => writeupEntries.reduce((n, w) => n + (w.severities?.[k] ?? 0), 0);
 
   return (
-    <Layout
-      showHeader
-      title="Writeups"
-      subtitle="Smart contract audits & Web3 CTF writeups"
-    >
-      <div className="space-y-10">
-        {ctf.length > 0 && (
-          <div>
-            <h2 className="mb-4 font-mono text-lg font-medium md:text-xl">CTF Writeups</h2>
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-              {ctf.map((entry, index) => (
-                <WriteupCard key={entry.slug} entry={entry} index={index} />
-              ))}
+    <main id="main" className="mx-auto max-w-[1140px] px-4 pb-10 md:px-6 md:pb-28">
+      <section className="border border-line bg-panel p-5 md:px-7 md:py-[26px]">
+        <p className="m-0 text-mute">
+          <b className="font-medium text-foreground">ashiq@eth</b> ~ › ls writeups/
+        </p>
+        <h1 className="mt-3 mb-3 font-display text-[clamp(32px,5vw,52px)] leading-none font-bold [letter-spacing:var(--disp-track)] [text-transform:var(--disp-case)]">
+          Writeups
+        </h1>
+        <p className="mb-5 max-w-[62ch] font-sans text-[15px] leading-[1.65] text-soft">
+          Audit reports and CTF writeups, rendered from the original reports on GitHub. I care about why a bug exists and which
+          design assumption failed, not just the pattern.
+        </p>
+        <dl className="m-0 flex flex-wrap gap-x-8 gap-y-3 text-xs">
+          {[
+            ["reports here", String(writeupEntries.length)],
+            ["high findings", String(count("high"))],
+            ["medium findings", String(count("medium"))],
+            ["writeups total", security.writeupsCount],
+            ["codehawks first flight", security.codehawksRank],
+          ].map(([k, v]) => (
+            <div key={k}>
+              <dt className="text-[10px] tracking-[0.12em] text-dim uppercase">{k}</dt>
+              <dd className="m-0 mt-0.5 text-[15px] font-medium tabular-nums">{v}</dd>
             </div>
-          </div>
-        )}
+          ))}
+        </dl>
+      </section>
 
-        <div>
-          <h2 className="mb-4 font-mono text-lg font-medium md:text-xl">Audits</h2>
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            {audits.map((entry, index) => (
-              <WriteupCard key={entry.slug} entry={entry} index={index} />
-            ))}
-          </div>
-        </div>
+      <section className="mt-14">
+        <SectionHeading title="audits" note={`${audits.length} reports`} />
+        <ul className="m-0 list-none border border-line bg-panel p-0">
+          {audits.map((w) => (
+            <Entry key={w.slug} w={w} />
+          ))}
+        </ul>
+      </section>
 
-        <p className="border-t border-black/8 pt-6 font-sans text-xs leading-relaxed text-muted-foreground dark:border-white/8 md:text-sm">
-          I&apos;ve also completed several private audits across DeFi and ZKP
-          protocols for{" "}
-          <a
-            href="https://www.hooman.digital/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="underline decoration-muted-foreground/40 underline-offset-2 hover:text-foreground"
-          >
-            Hooman Digital
-          </a>{" "}
-          while working there as a Blockchain Security Intern.
-        </p>
-      </div>
-    </Layout>
+      <section className="mt-14">
+        <SectionHeading title="ctf" note={`${ctf.length} series`} />
+        <ul className="m-0 list-none border border-line bg-panel p-0">
+          {ctf.map((w) => (
+            <Entry key={w.slug} w={w} />
+          ))}
+        </ul>
+      </section>
+
+      <p className="mt-8 max-w-[72ch] font-sans text-sm leading-[1.65] text-mute">
+        I also audited 10+ private codebases across DeFi and ZK protocols as a blockchain developer intern at{" "}
+        <a href="https://www.hooman.digital/" target="_blank" rel="noopener noreferrer" className="border-b border-dim text-soft hover:border-foreground">
+          Hooman Digital
+        </a>
+        . Those reports aren&apos;t public. {security.platforms}.
+      </p>
+    </main>
   );
-};
-
-export default Writeups;
+}
