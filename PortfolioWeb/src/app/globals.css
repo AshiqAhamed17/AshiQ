@@ -62,7 +62,7 @@
 [data-skin="dark"] {
   color-scheme: dark;
   --bg: #0c0c0b; --panel: #10100e; --panel2: #151512;
-  --fg: #e8e4da; --soft: #cfcbc1; --mute: #8a867c; --dim: #55524b;
+  --fg: #e8e4da; --soft: #cfcbc1; --mute: #8a867c; --dim: #848179;
   --line: #2a2925; --dot: #1c1b18;
   --inv-bg: #e8e4da; --inv-fg: #0c0c0b; --tree: #e8e4da;
   --hidden: #a78bfa; --public: #7cb4f5; --trusted: #e3b35c; --proven: #7fd18b; --sev: #ef7b6b;
@@ -73,16 +73,16 @@
 [data-skin="light"] {
   color-scheme: light;
   --bg: #f3f3ef; --panel: #fbfbf8; --panel2: #eeeee9;
-  --fg: #151513; --soft: #2f2e2a; --mute: #66645d; --dim: #9a978e;
+  --fg: #151513; --soft: #2f2e2a; --mute: #66645d; --dim: #6c6a63;
   --line: #dad8d0; --dot: #e2e0d8;
   --inv-bg: #151513; --inv-fg: #f3f3ef; --tree: #151513;
-  --hidden: #6d4fd6; --public: #2563b8; --trusted: #9a6200; --proven: #1d7f45; --sev: #c23b2a;
+  --hidden: #6d4fd6; --public: #2563b8; --trusted: #955f00; --proven: #1c7a42; --sev: #c23b2a;
 }
 
 [data-skin="wolf"] {
   color-scheme: dark;
   --bg: #05130c; --panel: #081b11; --panel2: #0c2417;
-  --fg: #f2e7c9; --soft: #dcd2b4; --mute: #9aa48a; --dim: #5d6b55;
+  --fg: #f2e7c9; --soft: #dcd2b4; --mute: #9aa48a; --dim: #848b73;
   --line: #1d3a29; --dot: #0f2619;
   --inv-bg: #d9b54a; --inv-fg: #05130c; --tree: #d9b54a;
   --hidden: #c4a7ff; --public: #8cc3ff; --trusted: #d9b54a; --proven: #6ee49a; --sev: #ff7a66;
@@ -93,10 +93,10 @@
 [data-skin="f1"] {
   color-scheme: dark;
   --bg: #0a1430; --panel: #0e1a3c; --panel2: #132250;
-  --fg: #f4f5fa; --soft: #d6dae8; --mute: #8e97b5; --dim: #56608a;
+  --fg: #f4f5fa; --soft: #d6dae8; --mute: #8e97b5; --dim: #858dac;
   --line: #1e2c5c; --dot: #111d44;
   --inv-bg: #ffc906; --inv-fg: #0a1430; --tree: #f4f5fa;
-  --hidden: #b08cff; --public: #6fb6ff; --trusted: #ffc906; --proven: #3ddc84; --sev: #ff2d55;
+  --hidden: #b08cff; --public: #6fb6ff; --trusted: #ffc906; --proven: #3ddc84; --sev: #fe476a;
   --rb: #db0a40; --rb-yellow: #ffc906; --purple: #b44dff;
   --disp: var(--font-titillium), system-ui, sans-serif;
   --disp-case: uppercase; --disp-track: -0.01em;
@@ -105,7 +105,7 @@
 [data-skin="jarvis"] {
   color-scheme: dark;
   --bg: #02070d; --panel: #04101a; --panel2: #061826;
-  --fg: #d9f6ff; --soft: #a9dff0; --mute: #5fa6bf; --dim: #2f6478;
+  --fg: #d9f6ff; --soft: #a9dff0; --mute: #5fa6bf; --dim: #5a889a;
   --line: #0f3346; --dot: #06202c;
   --inv-bg: #4fd8ff; --inv-fg: #02070d; --tree: #4fd8ff;
   --hidden: #c59bff; --public: #4fd8ff; --trusted: #ffb648; --proven: #62ffb5; --sev: #ff5f5f;

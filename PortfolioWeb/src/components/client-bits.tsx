@@ -19,7 +19,7 @@ export function PaletteButton() {
       type="button"
       onClick={() => emit(EVENTS.palette)}
       className="border border-line px-2 py-0.5 text-xs text-mute hover:border-mute hover:text-foreground"
-      aria-label="Open command palette"
+      aria-label="⌘K command palette"
     >
       ⌘K
     </button>

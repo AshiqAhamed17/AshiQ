@@ -156,7 +156,8 @@ export const siteConfig = {
     ],
     twitterHandle: "AshiqAhamed_",
     locale: "en_US",
-    ogImage: "/default-image.webp",
+    /** Generated at build from live data by src/app/opengraph-image.tsx. */
+    ogImage: "/opengraph-image",
     themeColor: "#0c0c0b",
   },
 

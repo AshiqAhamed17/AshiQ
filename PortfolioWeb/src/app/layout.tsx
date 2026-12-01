@@ -23,7 +23,6 @@ export const metadata: Metadata = {
   authors: [{ name: identity.name, url: contact.siteUrl }],
   creator: identity.name,
   manifest: "/manifest.json",
-  icons: { icon: "/favicon.ico", shortcut: "/favicon.ico" },
   robots: {
     index: true,
     follow: true,

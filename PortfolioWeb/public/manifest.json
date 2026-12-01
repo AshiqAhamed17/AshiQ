@@ -1,21 +1,21 @@
 {
   "name": "Ashiq Ahamed",
-  "short_name": "AQ",
-  "description": "Blockchain developer, Zero Knowledge Proof Enthusiast, and Web3 Developer",
+  "short_name": "Ashiq",
+  "description": "Ashiq Ahamed builds privacy protocols on Ethereum: Noir circuits, Solidity verifiers and low-latency Rust.",
   "start_url": "/",
   "display": "standalone",
-  "theme_color": "#000000",
-  "background_color": "#000000",
+  "theme_color": "#0c0c0b",
+  "background_color": "#0c0c0b",
   "icons": [
     {
-      "src": "/favicon.ico",
-      "sizes": "48x48",
-      "type": "image/x-icon"
+      "src": "/icon",
+      "sizes": "64x64",
+      "type": "image/png"
     },
     {
-      "src": "/logo-white-256x256.webp",
-      "sizes": "256x256",
-      "type": "image/webp"
+      "src": "/apple-icon",
+      "sizes": "180x180",
+      "type": "image/png"
     }
   ]
 }

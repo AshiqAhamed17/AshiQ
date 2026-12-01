@@ -253,10 +253,10 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
           </ol>
 
           <p className="mt-8 mb-3 text-xs tracking-[0.12em] text-dim uppercase">sources</p>
-          <ul className="m-0 grid list-none gap-1.5 p-0 text-xs">
+          <ul className="m-0 grid list-none p-0 text-xs">
             {deep.sources.map((s) => (
               <li key={s.href}>
-                <a href={s.href} target="_blank" rel="noopener noreferrer" className="text-mute hover:text-foreground">
+                <a href={s.href} target="_blank" rel="noopener noreferrer" className="inline-block py-1.5 text-mute hover:text-foreground">
                   {s.label} ↗
                 </a>
               </li>
@@ -264,10 +264,10 @@ export default async function WorkPage({ params }: { params: Promise<{ slug: str
           </ul>
 
           <p className="mt-8 mb-3 text-xs tracking-[0.12em] text-dim uppercase">other projects</p>
-          <ul className="m-0 grid list-none gap-1.5 p-0 text-xs">
+          <ul className="m-0 grid list-none p-0 text-xs">
             {others.map((p) => (
               <li key={p.slug}>
-                <Link href={`/work/${p.slug}`} className="text-mute hover:text-foreground">
+                <Link href={`/work/${p.slug}`} className="inline-block py-1.5 text-mute hover:text-foreground">
                   {p.title} →
                 </Link>
               </li>
