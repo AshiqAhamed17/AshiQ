@@ -1,364 +1,365 @@
 /**
  * ────────────────────────────────────────────────────────────────────────────
- *  SITE CONFIG — single source of truth
+ *  SITE CONFIG — single source of truth for content
  * ────────────────────────────────────────────────────────────────────────────
- *  Edit this file to make the portfolio your own. Every identity, link,
- *  SEO string, nav entry, and content list is read from here.
+ *  Every identity string, link, project, role and hackathon on the site is
+ *  read from here. Live numbers (GitHub contributions, Merkle root, stars) are
+ *  NOT stored here — they are fetched at request time (see `src/lib/github.ts`).
  *
- *  After cloning:
- *    1. Update `identity`, `contact`, `assets`, and `socials` below.
- *    2. Edit `seo` defaults and `nav` items.
- *    3. Replace `experiences`, `projects`, `hackathons`, `research`.
- *
- *  Runtime-only values (API keys, etc.) still live in `.env.local`.
+ *  Facts must match the resume (`public/Resume0.pdf`). Things still being
+ *  learned (Lean 4, proof-system internals) are framed as learning, not skill.
  * ────────────────────────────────────────────────────────────────────────────
  */
 
-export type SocialPlatform =
-  | "twitter"
-  | "github"
-  | "linkedin"
-  | "leetcode"
-  | "tryhackme"
-  | "codeforces";
+/** The trust-model vocabulary used across the site, each with its own colour. */
+export type TrustKind = "hidden" | "public" | "trusted" | "proven";
+
+export interface TrustRow {
+  kind: TrustKind;
+  /** Optional label override, e.g. "throughput" instead of "proven". */
+  label?: string;
+  text: string;
+}
+
+export interface FlowStep {
+  /** Omit for a neutral pipeline stage (e.g. Parallax). */
+  kind?: TrustKind;
+  /** Small caption above the step; defaults to `kind`. */
+  label?: string;
+  text: string;
+}
+
+/** A before/after comparison drawn to scale (widths are % of the longer bar). */
+export interface BarPair {
+  label: string;
+  before: { value: string; width: number };
+  after: { value: string; width: number };
+}
+
+export interface ProjectLink {
+  label: string;
+  href: string;
+}
+
+/** Tyre compound, shown only in the Red Bull skin: soft = live, medium = rebuilding, hard = shipped and stable. */
+export type Tyre = "soft" | "medium" | "hard";
+
+export interface MainProject {
+  slug: string;
+  title: string;
+  /** Short code used by the F1 timing tower and marquees. */
+  code: string;
+  repo: string; // "owner/name"
+  context: string;
+  badge: { label: string; live?: boolean; tyre: Tyre };
+  hook: string;
+  why: string;
+  tech: string[];
+  links: ProjectLink[];
+  preview?: string;
+  /** Second tab. `trust` → "trust-model", `numbers` → "numbers". */
+  detail:
+    | { tab: "trust-model"; rows: TrustRow[]; note?: string }
+    | { tab: "numbers"; rows: TrustRow[] };
+  bars?: BarPair[];
+  flow: FlowStep[];
+}
+
+export interface SecondaryProject {
+  title: string;
+  blurb: string;
+  href: string;
+}
+
+const GH = "https://github.com/AshiqAhamed17";
 
 export const siteConfig = {
   // ── Identity ──────────────────────────────────────────────────────────────
   identity: {
     name: "Ashiq Ahamed",
-    firstName: "Ashiq",
-    title: "Computer Science Student",
-    // Shown right under your name on the home page.
+    handle: "ashiq@eth",
+    initials: "AA",
+    title: "Blockchain & ZK Engineer",
     tagline: "CS Student · Blockchain & ZK Engineer · Backend (Rust)",
-    bio: "Computer Science student and software engineer focused on Blockchain, Ethereum, and Zero-Knowledge Proofs, with a strong backend engineering foundation in Rust. Building deep expertise through ZK circuits, protocol design, smart contract security research, and production backend systems.",
-    intros: [
-      "Blockchain Developer",
-      "ZKP Engineer",
-      "Backend Engineer",
-      "Cryptography Enthusiast",
-      "Smart Contract Auditor",
+    lede: [
+      { text: "I write " },
+      { text: "zero-knowledge circuits", strong: true },
+      { text: ", the " },
+      { text: "contracts that verify them", strong: true },
+      { text: ", and the " },
+      { text: "Rust", strong: true },
+      {
+        text: " that runs beside them. I care about the parts people skip: what still leaks, who you have to trust, and whether a claim is proven or only tested.",
+      },
     ],
+    sub: "CS '27 · Full-stack engineering intern at Bipolar Factory · Before that, blockchain developer intern at Hooman Digital.",
+    timezone: "Asia/Kolkata",
+    timezoneLabel: "IST",
   },
 
-  // ── Skills ────────────────────────────────────────────────────────────────
-  //  Shown on the home page, above Hackathons. Each key is a category label,
-  //  its value the list of skills under it — pulled straight from the resume.
-  skills: {
-    Languages: ["Solidity", "Rust", "C++", "TypeScript", "JavaScript", "Python", "Noir", "Circom", "Go"],
-    Blockchain: ["Ethereum", "EVM", "Smart Contracts", "DeFi", "ZK-SNARKs", "Zero-Knowledge Proofs", "SP1", "zkVMs", "Foundry"],
-    Development: ["Next.js", "React.js", "Node.js", "PostgreSQL", "SQLite", "AWS", "Git", "FastAPI", "Tokio"],
-  },
-
-  // ── Stats ─────────────────────────────────────────────────────────────────
-  //  A quick-scan credibility strip on the home page, right under the About Me
-  //  copy. Keep it to real, checkable numbers (from your resume/achievements) —
-  //  update as they change.
-  stats: [
-    { value: "1,516", label: "LeetCode Rating · 350+ solved" },
-    { value: "20+", label: "Security Writeups & Audits" },
-    { value: "3×", label: "ETHGlobal Hackathon Selections" },
-    { value: "8", label: "Projects Shipped" },
-  ],
-
-  // ── Contact & URL ─────────────────────────────────────────────────────────
+  // ── Contact & links ───────────────────────────────────────────────────────
   contact: {
     email: "aashiq121205@gmail.com",
-    url: "https://github.com/AshiqAhamed17",
-    calUrl: "",
+    siteUrl: "https://ashqq.vercel.app",
     resumeUrl: "/Resume0.pdf",
+    availability:
+      "I'm most interested in protocol, ZK and EVM engineering. If your team is building privacy infrastructure, I'd like to hear what you're working on.",
   },
 
-  // ── Assets (images in /public) ────────────────────────────────────────────
-  assets: {
-    ogImage: "/default-image.webp",
-    blogOgImage: "/default-image-blogs.webp",
-    favicon: "/favicon.ico",
+  github: {
+    username: "AshiqAhamed17",
+    url: GH,
   },
 
-  // ── Socials (platform → username + url) ───────────────────────────────────
-  //  Adding/removing entries here updates the hero social buttons automatically.
-  socials: {
-    twitter: {
-      label: "X",
-      username: "https://x.com/AshiqAhamed_",
-      url: "https://x.com/AshiqAhamed_",
-    },
-    github: {
-      label: "Github",
-      username: "AshiqAhamed17",
-      url: "https://github.com/AshiqAhamed17",
-    },
-    linkedin: {
-      label: "LinkedIn",
-      username: "ashiq-n17",
-      url: "https://www.linkedin.com/in/ashiq-n17/",
-    },
-    leetcode: {
-      label: "LeetCode",
-      username: "ashiq_17",
-      url: "https://leetcode.com/u/ashiq_17",
-    },
-    tryhackme: {
-      label: "TryHackMe",
-      username: "ashiq_17",
-      url: "https://tryhackme.com/p/ashiq_17",
-    },
-    codeforces: {
-      label: "Codeforces",
-      username: "AshiqAhamed",
-      url: "https://codeforces.com/profile/AshiqAhamed",
-    },
-  } satisfies Record<SocialPlatform, { label: string; username: string; url: string }>,
+  socials: [
+    { label: "github", url: GH },
+    { label: "x", url: "https://x.com/AshiqAhamed_" },
+    { label: "linkedin", url: "https://www.linkedin.com/in/ashiq-n17/" },
+  ],
 
-  // ── SEO defaults ──────────────────────────────────────────────────────────
+  /** Shown small in the contact section, never as a headline stat. */
+  competitive: "leetcode 1,516 · codechef 2★ · codeforces 953",
+
+  // ── SEO ───────────────────────────────────────────────────────────────────
   seo: {
     titleTemplate: "%s | Ashiq Ahamed",
-    defaultTitle: "Ashiq Ahamed",
+    defaultTitle: "Ashiq Ahamed · Blockchain & ZK Engineer",
     defaultDescription:
-      "Computer Science student and software engineer focused on Blockchain, Ethereum, Zero-Knowledge Proofs, and backend engineering in Rust. Portfolio showcasing ZK circuits, smart contract security research, and backend systems.",
+      "Ashiq Ahamed builds privacy protocols on Ethereum: Noir zero-knowledge circuits, the Solidity contracts that verify them, and low-latency Rust. QuietOdds, Parallax, ZK-AfterLife, and 20+ smart-contract security writeups.",
     keywords: [
       "Ashiq Ahamed",
-      "Blockchain Developer",
-      "Web3 Security Researcher",
-      "ZKP Engineer",
-      "Backend Engineer",
-      "0xArektQ",
+      "Blockchain Engineer",
+      "ZK Engineer",
       "Zero-Knowledge Proofs",
-      "ZK Circuits",
-      "Cryptography",
-      "Smart Contract Auditing",
-      "Ethereum",
-      "ZK Rollups",
       "Noir",
-      "Circom",
-      "Privacy-Preserving Systems",
-      "Blockchain Security",
-      "Portfolio",
+      "Solidity",
+      "Ethereum",
+      "Privacy",
+      "Rust",
+      "Smart Contract Security",
+      "Uniswap v4",
     ],
     twitterHandle: "AshiqAhamed_",
     locale: "en_US",
-    themeColor: "#0B0D0E",
+    ogImage: "/default-image.webp",
+    themeColor: "#0c0c0b",
   },
 
-  // ── Navigation ────────────────────────────────────────────────────────────
+  // ── Navigation (top bar) ──────────────────────────────────────────────────
   nav: [
-    { path: "/", name: "About" },
-    { path: "/projects", name: "Projects" },
-    { path: "/writeups", name: "Writeups" },
-    { path: "/experience", name: "Experience" },
+    { label: "projects", href: "/#projects" },
+    { label: "findings", href: "/#findings" },
+    { label: "experience", href: "/#experience" },
+    { label: "writeups", href: "/writeups" },
   ],
 
-  // ── Content: Experiences ──────────────────────────────────────────────────
-  //  Each object below is ONE role. The Experience page renders this array
-  //  top to bottom exactly as written, so put your MOST RECENT role FIRST
-  //  (at the top of the array) and older roles after it.
-  //  `responsibility` is a list of bullet points: each item is a plain string,
-  //  or an array of { text, bold } segments if you want to emphasise part of a
-  //  bullet. `logo` and `link` are optional.
-  experiences: [
-    {
-      role: "Full Stack engineer Intern",
-      company: "Bipolar Factory",
-      year: "2026",
-      type: "Remote",
-      location: "Bangalore, India",
-      // To show a company logo, add the image to /public and set it here,
-      // e.g. logo: "/bipolar.png". Without it, the company initials are shown.
-      // logo: "/bipolar.png",
-      responsibility: [
-        "Worked on WebRTC, Video streaming, and real-time communication features for the platform.",
-
-      ],
-      techstacks: ["Go", "React", "Node.js", "Rust", "WebRTC", "TypeScript"],
-
-    },
-
-    {
-      role: "Blockchain Developer Intern",
-      company: "Hooman Digital",
-      year: "2025",
-      type: "Remote",
-      location: "Kolkata, India",
-      // To show a company logo, add the image to /public and set it here,
-      // e.g. logo: "/hooman.png". Without it, the company initials are shown.
-      // logo: "/hooman.png",
-      responsibility: [
-        "Contributed to building privacy-preserving ZK L2 solutions on Aztec.",
-        "Built ZK circuits",
-        "Audited 10+ smart contracts", // TODO: finish this sentence
-      ],
-      techstacks: ["ZKP", "Rust", "TypeScript", "Solidity", "Aztec", "Rust"],
-    },
-    {
-      role: "Software Engineer Intern",
-      company: "RampeX technologies",
-      year: "2024",
-      type: "remote",
-      location: "Chennai, India",
-      // logo: "/tech-innovations.png",
-      responsibility: [
-        "Developed and maintained web applications using React and Node.js.",
-        "Collaborated with cross-functional teams to deliver high-quality software solutions.",
-      ],
-      techstacks: ["JavaScript", "React", "Node.js", "Python"],
-    }
-  ],
-
-  // ── Content: Projects ─────────────────────────────────────────────────────
-  //  For a clickable "Code" button + GitHub star count, set `github: "owner/repo"`
-  //  (the FULL repo path — NOT just your username, or the link/stars break).
-  //  Set `link` for a "Live" button pointing at a deployed site/demo. A project
-  //  can have either, both, or neither (a project with neither shows no buttons).
-  //  To show a thumbnail, drop the image in /public/project-imgs and set
-  //  `preview: "/project-imgs/your-image.png"`. No screenshot yet? Use
-  //  `statHighlight: { value: "194K/s", label: "..." }` instead for a
-  //  content-driven placeholder panel (see Parallax below).
+  // ── Projects ──────────────────────────────────────────────────────────────
   projects: [
     {
-      title: "Obscura Protocol",
-      category: "Blockchain · Privacy · Prediction Markets",
-      description:
-        "A privacy-preserving prediction market — positions stay shielded behind Noir circuits while an SP1 zkVM proof pipeline guarantees solvency before any payout unlocks.",
-      techstacks: ["Noir", "SP1 zkVM", "Solidity", "Chainlink CRE", "The Graph"],
-      status: "completed",
-      github: "AshiqAhamed17/obscura-protocol",
-      link: "https://obscura-markets.vercel.app/",
-      preview: "/project-imgs/obscura.png",
+      slug: "quietodds",
+      title: "QuietOdds",
+      code: "QODD",
+      repo: "AshiqAhamed17/quietodds",
+      context: "private prediction market + Uniswap v4 privacy layer · ETHGlobal Mumbai 2026",
+      badge: { label: "live on testnet", live: true, tyre: "soft" },
+      hook: "The odds are public. Who's betting isn't.",
+      why: "Every balance is a Poseidon note in a depth-20 tree. To bet or withdraw you prove you own a note and reveal only its nullifier. A v4 hook shields part of a swap in the same transaction, and a directional fee makes a one-block sandwich lose money. I wrote that last claim as a Lean 4 theorem instead of asserting it.",
+      tech: ["Noir", "UltraHonk (in-browser)", "Solidity", "Uniswap v4 hooks", "Chainlink CRE", "Lean 4"],
+      links: [
+        { label: "repo", href: `${GH}/quietodds` },
+        { label: "live app", href: "https://quietodds.vercel.app" },
+        { label: "threat model", href: `${GH}/quietodds/blob/main/docs/threat-model.md` },
+      ],
+      detail: {
+        tab: "trust-model",
+        rows: [
+          { kind: "hidden", text: "bettor · side · stake · the deposit ↔ withdrawal link · swap intent" },
+          { kind: "public", text: "odds · pool totals · outcomes" },
+          {
+            kind: "trusted",
+            text: "relayer liveness (it can stall, not steal: recipient and fee are bound in the proof) · CRE for settlement",
+          },
+          { kind: "proven", text: "4 Lean 4 theorems, zero sorry · 169 tests" },
+        ],
+        note: "Known leak: in a small pool, amounts and timing can still link deposits to withdrawals. Written down in the threat model.",
+      },
+      flow: [
+        { kind: "public", text: "deposit USDC" },
+        { kind: "hidden", text: "note = Poseidon(…)" },
+        { kind: "public", text: "tree, depth 20" },
+        { kind: "hidden", text: "bet proof in browser" },
+        { kind: "trusted", text: "relayer submits" },
+        { kind: "proven", text: "contract verifies" },
+        { kind: "trusted", text: "CRE settles" },
+        { kind: "hidden", text: "claim + withdraw" },
+      ],
     },
     {
-      title: "ZK-AfterLife",
-      category: "Blockchain · Zero-Knowledge · Privacy",
-      description:
-        "A privacy-preserving crypto inheritance protocol — commit to a will and let beneficiaries claim after inactivity, without ever revealing contents, identities, or allocations on-chain.",
-      techstacks: ["Noir", "Solidity", "Foundry", "zk-SNARKs"],
-      status: "completed",
-      github: "AshiqAhamed17/ZK-AfterLife",
-      link: "https://zkafterlife1711.vercel.app/app",
-      preview: "/project-imgs/zk-afterlife.png",
-    },
-    {
+      slug: "parallax",
       title: "Parallax",
-      category: "Backend · Performance Engineering",
-      description:
-        "A low-latency Rust engine for live prediction-market data — sustains ~194K events/sec at sub-10µs compute latency, with a backtester for evaluating arbitrage strategies against history.",
-      techstacks: ["Rust", "Tokio", "HDRHistogram", "Criterion"],
-      status: "completed",
-      github: "AshiqAhamed17/Parallax",
-      statHighlight: { value: "194K/s", label: "events processed · sub-10µs latency" },
+      code: "PRLX",
+      repo: "AshiqAhamed17/Parallax",
+      context: "real-time prediction-market analytics & arbitrage engine · Rust",
+      badge: { label: "benchmarked", tyre: "hard" },
+      hook: "Measured, not guessed.",
+      why: "Every stage of the hot path is timed with HDRHistogram. A samply profile showed a heap allocation per event and SQL statements re-prepared on every write. Fixing both raised throughput 175%. A slow, obviously-correct reference engine checks the fast one on 10,000 generated cases.",
+      tech: ["Rust", "Tokio", "HDRHistogram", "Criterion", "samply", "SQLite", "Parquet", "Polars"],
+      links: [
+        { label: "repo", href: `${GH}/Parallax` },
+        { label: "latency report", href: `${GH}/Parallax/blob/main/benchmarks/latency-report.md` },
+      ],
+      detail: {
+        tab: "numbers",
+        rows: [
+          { kind: "proven", label: "throughput", text: "~194K events/s sustained (+175%)" },
+          { kind: "proven", label: "per event", text: "under 10 µs compute" },
+          { kind: "proven", label: "tail", text: "84 ms → 3.1 ms worst case" },
+          { kind: "proven", label: "checked", text: "10,000 differential property-based cases" },
+          { kind: "trusted", label: "backtest", text: "look-ahead-safe, CPMM-aware fills, Brier-scored" },
+        ],
+      },
+      bars: [
+        { label: "events / sec", before: { value: "70K before", width: 36 }, after: { value: "194K after", width: 100 } },
+        { label: "tail latency", before: { value: "84 ms before", width: 100 }, after: { value: "3.1 ms after", width: 3.7 } },
+      ],
+      flow: [
+        { label: "ingest", text: "WebSocket" },
+        { label: "parse", text: "zero-alloc decode" },
+        { label: "state", text: "probabilities" },
+        { label: "features", text: "constraint checks" },
+        { kind: "proven", label: "signal", text: "arbitrage found" },
+        { label: "store", text: "SQLite / Parquet" },
+      ],
     },
+    {
+      slug: "zk-afterlife",
+      title: "ZK-AfterLife",
+      code: "ZKAL",
+      repo: "AshiqAhamed17/ZK-AfterLife",
+      context: "private crypto inheritance · ETHGlobal New Delhi 2025 · rebuilding into V1",
+      badge: { label: "live on Sepolia · V1 in progress", live: true, tyre: "medium" },
+      hook: "A will nobody can read until it matters.",
+      why: "You commit to a will while you're alive. Stop sending heartbeats and a grace period and a veto window start. Then an heir proves, in the browser, that the hidden shares sum correctly and that they're in the committed tree. The chain never learns who inherits what.",
+      tech: ["Noir", "UltraHonk", "Solidity", "Foundry (unit + fuzz)", "Poseidon", "Base / Ethereum Sepolia"],
+      links: [
+        { label: "repo", href: `${GH}/ZK-AfterLife` },
+        { label: "live app", href: "https://zkafterlife1711.vercel.app/app" },
+      ],
+      preview: "/project-imgs/zk-afterlife.png",
+      detail: {
+        tab: "trust-model",
+        rows: [
+          { kind: "hidden", text: "will contents · beneficiaries · allocations" },
+          { kind: "public", text: "commitment · heartbeats · that the will is valid" },
+          { kind: "trusted", text: "the prover client · the chosen veto window" },
+          { kind: "proven", text: "allocation sum + Merkle membership (≤ 8 heirs), verified on-chain" },
+        ],
+      },
+      flow: [
+        { kind: "hidden", text: "commit will" },
+        { kind: "public", text: "heartbeats" },
+        { kind: "public", text: "missed → grace" },
+        { kind: "trusted", text: "veto window" },
+        { kind: "hidden", text: "heir proof" },
+        { kind: "proven", text: "claim verified" },
+      ],
+    },
+  ] satisfies MainProject[],
+
+  alsoBuilt: [
     {
       title: "ZK-ExplorX",
-      category: "Blockchain · Research · Backend, ZKP",
-      description:
-        "ZK-explorX is a knowledge platform for exploring the ZK ecosystem (ZKsync, Starknet, Scroll, Polygon zkEVM, Linea, Aztec, Aleo, Mina, RISC Zero, SP1). It combines curated protocol research with live GitHub developer activity to answer the questions that actually matter to developers, researchers, and investors: which ecosystems are healthy, actively built, and worth your time?",
-      techstacks: ["Next.js", "TypeScript", "Node.js", "Noir","Solidity"],
-      status: "Building",
-      github: "AshiqAhamed17/zk-explorx",
-      link: "https://zk-explorx.vercel.app/",
-      preview: "/project-imgs/zk-explorx.png",
+      blurb: "A map of the ZK ecosystem with live GitHub activity and in-browser proving.",
+      href: `${GH}/zk-explorx`,
     },
     {
-      title: "Ethereum & ZK Protocol Research",
-      category: "Research · Protocol Design",
-      description:
-        "Studying rollup architectures, Aztec-style privacy systems, and ZK protocol design. Focused on understanding Ethereum internals and the cryptographic foundations of ZK rollups.",
-      techstacks: ["Ethereum", "ZK Rollups", "Rust", "Solidity", "Cryptography"],
-      status: "building",
-      link: "https://github.com/AshiqAhamed17",
+      title: "TSender",
+      blurb: "ERC-20 airdrop hand-written in Huff. About 25% less gas per recipient.",
+      href: `${GH}/tsender`,
     },
     {
-      title: "Tsender",
-      category: "Blockchain · Development",
-      description:
-        "A hyper gas-efficient dApp for bulk ERC-20 token distribution, featuring a sleek carbon fiber UI and multi-chain support",
-      techstacks: ["Solidity","Next.js", "Express.js","TypeScript"],
-      status: "completed",
-      github: "AshiqAhamed17/tsender",
-      link: "https://t-sender.vercel.app/",
-      preview: "/project-imgs/tsender.png",
+      title: "ZK-mixer",
+      blurb: "A Noir zkSNARK mixer, built to learn commitments and nullifiers properly.",
+      href: `${GH}/zk-mixer`,
     },
+    {
+      title: "Obscura Protocol",
+      blurb: "Private prediction market. SP1 proves solvency before payouts unlock. ETHOnline 2026.",
+      href: `${GH}/obscura-protocol`,
+    },
+  ] satisfies SecondaryProject[],
 
+  // ── Security ──────────────────────────────────────────────────────────────
+  //  Individual findings for findings.log live with the writeups in
+  //  `src/lib/writeups.ts`; these are the headline facts around them.
+  security: {
+    writeupsCount: "20+",
+    codehawksRank: "#444",
+    platforms: "code4rena · sherlock · cantina · codehawks",
+    nextUp: "under-constrained Noir circuits",
+  },
+
+  // ── Experience (most recent first) ────────────────────────────────────────
+  experience: [
     {
-      title: "Zk-mixer",
-      category: "Blockchain · Privacy · ZKP, ZK-SNARKs",
-      description:
-        "A privacy-preserving zkSNARK-based mixer built with Noir for educational exploration of zero-knowledge cryptography",
-      techstacks: ["Solidity", "Noir", "TypeScript"],
-      status: "building",
-      github: "AshiqAhamed17/zk-mixer",
+      org: "Bipolar Factory",
+      role: "Full Stack Engineer Intern",
+      dates: "Jul 2026 —",
+      location: "Bangalore, India",
+      points: [
+        "Core video management system for enterprise clients: Rust, Go, React, WebRTC, low-latency streaming.",
+        "Security reviews of GCP projects for internal risk management.",
+      ],
     },
     {
-     title: "WebRTC Dashboard",
-      category: "WebRTC · Real-time Communication",
-      description:"A lightweight Video Management System that ingests live RTSP camera feeds via MediaMTX and plays them in the browser over WebRTC.",
-      techstacks: ["Go", "React", "Node.js", "WebRTC", "TypeScript"],
-      status: "building",
-    }
+      org: "Hooman Digital",
+      role: "Blockchain Developer Intern",
+      dates: "Jun — Dec 2025",
+      location: "Remote",
+      points: [
+        "Solidity staking and swap protocols with Foundry unit and fuzz tests.",
+        "Audited 10+ private codebases; reviewed finalist-level ETHGlobal projects.",
+        "ZK research with Noir and Aztec.",
+      ],
+    },
   ],
 
-  // ── Content: Hackathons ───────────────────────────────────────────────────
-  //  Each object is ONE hackathon (shown on the home page). `body` is an array
-  //  of { text, bold } segments describing what you built. `placement`,
-  //  `college`, and `link` are optional.
+  education: {
+    org: "Sri Eshwar College of Engineering",
+    degree: "B.E. Computer Science",
+    dates: "2023 — 27",
+  },
+
+  // ── Hackathons & programmes ───────────────────────────────────────────────
+  //  `ethglobal: true` entries are counted for the status bar.
   hackathons: [
-    {
-      title: "ETHGlobal New Delhi 2025",
-      event: "ETHGlobal New Delhi 2025",
-      year: "2025",
-      placement: "Participant", // e.g. "1st Place", "Bounty Winner", "Qualifier"
-      college: "", // optional — your college/team name
-      body: [
-        { text: "Built " },
-        { text: "a ZK-powered project", bold: true }, // TODO: describe what you built
-        { text: " at ETHGlobal New Delhi." },
-      ],
-      techstacks: ["Solidity", "Noir", "TypeScript"], // TODO: update
-      // link: "https://ethglobal.com/showcase/your-project",
-    },
-    {
-      title: "ETHMumbai 2026",
-      event: "ETHMumbai 2026",
-      year: "2026",
-      placement: "Participant",
-      college: "",
-      body: [
-        { text: "Built " },
-        { text: "a ZK-powered project", bold: true },
-        { text: " at ETHMumbai 2026." },
-      ],
-      techstacks: ["Solidity", "Rust", "Noir", "TypeScript"],
-      // link: "https://ethglobal.com/showcase/your-project",
-    },
-    {
-      title: "ETHGlobal ETHOnline 2026",
-      event: "ETHGlobal ETHOnline 2026",
-      year: "2026",
-      placement: "Participant",
-      college: "",
-      body: [
-        { text: "Built " },
-        { text: "a ZK-powered project", bold: true }, // TODO: describe what you built
-        { text: " at ETHGlobal ETHOnline." },
-      ],
-      techstacks: ["Solidity", "Noir", "TypeScript"], // TODO: update
-      // link: "https://ethglobal.com/showcase/your-project",
-    }
+    { event: "ETHGlobal ETHOnline 2026", result: "Obscura", ethglobal: true },
+    { event: "ETHGlobal Mumbai 2026", result: "QuietOdds", ethglobal: true },
+    { event: "ETHMumbai 2026", result: "attended" },
+    { event: "ETHGlobal New Delhi 2025", result: "ZK-AfterLife", ethglobal: true },
+    { event: "Atrium Academy UIH-9", result: "student" },
+    { event: "24h CP hackathon, SECE", result: "2nd place" },
   ],
 
-  // ── Content: Research ─────────────────────────────────────────────────────
-  research: [] as Array<{
-    title: string;
-
-    year: string;
-    authors?: string[];
-    venue?: string;
-    link?: string;
-    description?: string;
-  }>,
-
-  // Writeups (audits + CTF) are no longer curated here — see
-  // `src/lib/writeups.ts`. Each entry there renders as a full page with the
-  // real report content pulled live from GitHub.
+  // ── Open questions ("private witness") ────────────────────────────────────
+  openQuestions: [
+    {
+      topic: "leakage",
+      text: "How much batching and delay before amounts and timing stop linking deposits to withdrawals in a small shielded pool?",
+    },
+    {
+      topic: "mev",
+      text: "A directional fee prices out a one-block sandwich. What does it cost LPs, and does it hold across blocks?",
+    },
+    {
+      topic: "verification",
+      text: "Can Lean 4 check the Noir constraints themselves, not a hand-copied model of them?",
+    },
+    {
+      topic: "zk security",
+      text: "What belongs on an audit checklist for under-constrained Noir circuits?",
+    },
+  ],
 };
 
 export type SiteConfig = typeof siteConfig;

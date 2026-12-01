@@ -30,7 +30,7 @@ const createHeading = (level: number) => {
     return (
       <Tag
         id={headingId}
-        className={`font-doto scroll-mt-24 font-medium text-foreground group relative ${sizeClass}`}
+        className={`font-mono scroll-mt-24 font-medium text-foreground group relative ${sizeClass}`}
         {...props}
       >
         {children}
@@ -57,7 +57,7 @@ export const mdxComponents = {
   h6: createHeading(6),
   p: ({ children, ...props }: any) => (
     <p
-      className="mb-4 font-space-mono text-sm leading-relaxed text-muted-foreground md:text-base"
+      className="mb-4 font-sans text-sm leading-relaxed text-muted-foreground md:text-base"
       {...props}
     >
       {children}
@@ -81,7 +81,7 @@ export const mdxComponents = {
   ),
   li: ({ children, ...props }: any) => (
     <li
-      className="pl-1 font-space-mono text-sm leading-relaxed text-muted-foreground md:text-base"
+      className="pl-1 font-sans text-sm leading-relaxed text-muted-foreground md:text-base"
       {...props}
     >
       {children}
@@ -89,7 +89,7 @@ export const mdxComponents = {
   ),
   blockquote: ({ children, ...props }: any) => (
     <blockquote
-      className="my-4 border-l-2 border-foreground/20 pl-4 font-space-mono text-sm italic text-muted-foreground md:text-base"
+      className="my-4 border-l-2 border-foreground/20 pl-4 font-sans text-sm italic text-muted-foreground md:text-base"
       {...props}
     >
       {children}
@@ -191,7 +191,7 @@ export const mdxComponents = {
   ),
   td: ({ children, ...props }: any) => (
     <td
-      className="px-4 py-3 font-space-mono text-sm text-muted-foreground"
+      className="px-4 py-3 font-sans text-sm text-muted-foreground"
       {...props}
     >
       {children}

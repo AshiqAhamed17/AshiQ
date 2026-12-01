@@ -1,53 +1,16 @@
-"use client";
-
-import dynamic from "next/dynamic";
 import Link from "next/link";
-import HouseIcon from "@/components/icons/house";
-import { CornerBrackets } from "@/components/ui/corner-brackets";
-import { Button } from "@/components/ui/button";
-
-const AsciiCosmos = dynamic(() => import("@/components/AsciiCosmos"), {
-  ssr: false,
-});
 
 export default function NotFound() {
   return (
-    <div className="relative -mx-6 flex min-h-[80vh] items-center justify-center md:mx-0">
-      <div className="fixed inset-0 z-0">
-        <AsciiCosmos />
-      </div>
-
-      <div className="relative z-10 flex flex-col items-center gap-6 text-center">
-        <p className="font-[Doto] text-[8rem] font-black leading-none tracking-tighter md:text-[12rem]">
-          404
-        </p>
-
-        <div className="flex max-w-md flex-col gap-3 px-4">
-          <p className="font-[Doto] text-lg font-bold tracking-wide md:text-xl">
-            Houston, we have a problem.
-          </p>
-          <p className="text-sm leading-relaxed text-muted-foreground">
-            You&apos;ve drifted into uncharted cosmos. This page either
-            doesn&apos;t exist, got sucked into a black hole, or the aliens took
-            it. We&apos;re not sure which.
-          </p>
-        </div>
-
-        <CornerBrackets className="mt-2" alwaysShow>
-          <Button asChild>
-            <Link href="/" className="flex gap-3 items-center">
-              <HouseIcon className="size-4" />
-              Beam me home
-            </Link>
-          </Button>
-        </CornerBrackets>
-
-        <p className="mt-4 max-w-xs text-xs text-muted-foreground/60">
-          Fun fact: there are more stars in the universe than grains of sand on
-          Earth, yet you managed to land on the one page that doesn&apos;t
-          exist.
-        </p>
-      </div>
-    </div>
+    <main className="mx-auto flex min-h-dvh max-w-[1140px] flex-col justify-center gap-4 px-6">
+      <p className="text-mute">
+        <span className="text-foreground">ashiq@eth</span> ~ › cd {"<this page>"}
+      </p>
+      <p className="text-sev">cd: no such file or directory</p>
+      <p className="font-sans text-base text-soft">The page you were looking for isn&apos;t here, or it moved in the redesign.</p>
+      <Link href="/" className="w-fit border border-line px-3.5 py-2 hover:border-foreground">
+        cd ~ ↵
+      </Link>
+    </main>
   );
 }

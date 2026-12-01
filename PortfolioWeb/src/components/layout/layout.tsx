@@ -14,7 +14,7 @@ const Layout = ({ children, showHeader, title, subtitle, wide = false }: LayoutP
   return (
     <div className="my-6">
       {showHeader && (
-        <header className={`${maxWidth} md:mx-auto px-2 md:px-0 space-y-2 my-6 font-doto`}>
+        <header className={`${maxWidth} md:mx-auto px-2 md:px-0 space-y-2 my-6 font-mono`}>
           <h1 className="text-2xl uppercase">{title}</h1>
           <p>{subtitle}</p>
         </header>

@@ -12,21 +12,15 @@ interface BuildMetadataInput {
  * Builds a Next.js Metadata object for a page, inheriting site defaults.
  * Pass only what differs per page; everything else falls back to siteConfig.seo.
  */
-export function buildMetadata({
-  title,
-  description,
-  path = "",
-  image,
-}: BuildMetadataInput = {}): Metadata {
-  const { contact, seo, assets, identity } = siteConfig;
-  const url = `${contact.url}${path}`;
-  const pageTitle = title ?? seo.defaultTitle;
-  const fullTitle = title ? `${title} - ${identity.name}` : seo.defaultTitle;
+export function buildMetadata({ title, description, path = "", image }: BuildMetadataInput = {}): Metadata {
+  const { contact, seo, identity } = siteConfig;
+  const url = `${contact.siteUrl}${path}`;
+  const fullTitle = title ? `${title} | ${identity.name}` : seo.defaultTitle;
   const pageDescription = description ?? seo.defaultDescription;
-  const pageImage = image ?? assets.ogImage;
+  const pageImage = image ?? seo.ogImage;
 
   return {
-    title: pageTitle,
+    title: title ?? seo.defaultTitle,
     description: pageDescription,
     alternates: { canonical: url },
     openGraph: {
@@ -36,14 +30,7 @@ export function buildMetadata({
       title: fullTitle,
       description: pageDescription,
       siteName: identity.name,
-      images: [
-        {
-          url: pageImage,
-          width: 1200,
-          height: 630,
-          alt: fullTitle,
-        },
-      ],
+      images: [{ url: pageImage, width: 1200, height: 630, alt: fullTitle }],
     },
     twitter: {
       card: "summary_large_image",

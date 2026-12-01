@@ -68,12 +68,12 @@ export default async function WriteupPage({ params }) {
         <div className="space-y-4 px-2 md:px-0">
           <Link
             href="/writeups"
-            className="group inline-flex items-center gap-1.5 font-space-mono text-sm text-muted-foreground transition-colors hover:text-foreground"
+            className="group inline-flex items-center gap-1.5 font-sans text-sm text-muted-foreground transition-colors hover:text-foreground"
           >
             <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5" />
             <span>back to writeups</span>
           </Link>
-          <p className="font-space-mono text-sm text-muted-foreground">
+          <p className="font-sans text-sm text-muted-foreground">
             Couldn&apos;t load this report right now — view it directly on{" "}
             <a href={entry.githubUrl} target="_blank" rel="noopener noreferrer" className="underline">
               GitHub
@@ -92,7 +92,7 @@ export default async function WriteupPage({ params }) {
       <article className="space-y-6 px-2 md:px-0">
         <Link
           href="/writeups"
-          className="group inline-flex items-center gap-1.5 font-space-mono text-sm text-muted-foreground transition-colors hover:text-foreground"
+          className="group inline-flex items-center gap-1.5 font-sans text-sm text-muted-foreground transition-colors hover:text-foreground"
         >
           <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5" />
           <span>back to writeups</span>
@@ -101,14 +101,14 @@ export default async function WriteupPage({ params }) {
         <header className="space-y-3">
           <div className="flex flex-wrap items-center gap-2">
             <Badge variant="outline" className="text-xs">{entry.category}</Badge>
-            <span className="font-space-mono text-xs text-muted-foreground">{entry.platform}</span>
+            <span className="font-sans text-xs text-muted-foreground">{entry.platform}</span>
           </div>
 
-          <h1 className="font-doto text-2xl font-medium leading-tight text-foreground md:text-4xl">
+          <h1 className="font-mono text-2xl font-medium leading-tight text-foreground md:text-4xl">
             {entry.title}
           </h1>
 
-          <div className="flex flex-wrap items-center gap-2 font-space-mono text-xs text-muted-foreground">
+          <div className="flex flex-wrap items-center gap-2 font-sans text-xs text-muted-foreground">
             <span>{entry.date}</span>
             {entry.severities && (
               <>
@@ -139,7 +139,7 @@ export default async function WriteupPage({ params }) {
               href={entry.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 font-space-mono text-xs text-muted-foreground transition-colors hover:text-foreground"
+              className="inline-flex items-center gap-1 font-sans text-xs text-muted-foreground transition-colors hover:text-foreground"
             >
               View on GitHub <ArrowUpRight className="h-3 w-3" />
             </a>
@@ -148,7 +148,7 @@ export default async function WriteupPage({ params }) {
                 href={entry.pdfUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-space-mono text-xs text-muted-foreground transition-colors hover:text-foreground"
+                className="inline-flex items-center gap-1 font-sans text-xs text-muted-foreground transition-colors hover:text-foreground"
               >
                 Download PDF <FileDown className="h-3 w-3" />
               </a>

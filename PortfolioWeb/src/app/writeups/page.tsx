@@ -57,17 +57,17 @@ const WriteupCard = ({ entry, index }: { entry: (typeof writeupEntries)[number];
           {entry.platform}
         </p>
       </div>
-      <span className="shrink-0 font-space-mono text-[10px] text-muted-foreground md:text-xs">
+      <span className="shrink-0 font-sans text-[10px] text-muted-foreground md:text-xs">
         {entry.date}
       </span>
     </div>
 
-    <p className="font-space-mono text-xs leading-relaxed text-muted-foreground md:text-sm">
+    <p className="font-sans text-xs leading-relaxed text-muted-foreground md:text-sm">
       {entry.summary}
     </p>
 
     {entry.highlight && (
-      <p className="border-l-2 border-black/10 pl-3 font-space-mono text-[11px] italic leading-relaxed text-muted-foreground/90 dark:border-white/10 md:text-xs">
+      <p className="border-l-2 border-black/10 pl-3 font-sans text-[11px] italic leading-relaxed text-muted-foreground/90 dark:border-white/10 md:text-xs">
         {entry.highlight}
       </p>
     )}
@@ -83,7 +83,7 @@ const WriteupCard = ({ entry, index }: { entry: (typeof writeupEntries)[number];
       <SeverityBadges severities={entry.severities} />
     </div>
 
-    <span className="inline-flex w-fit items-center gap-0.5 font-space-mono text-[10px] text-muted-foreground transition-colors group-hover:text-foreground md:text-xs">
+    <span className="inline-flex w-fit items-center gap-0.5 font-sans text-[10px] text-muted-foreground transition-colors group-hover:text-foreground md:text-xs">
       Read full report <ArrowUpRight className="h-3 w-3" />
     </span>
   </Link>
@@ -102,7 +102,7 @@ const Writeups = () => {
       <div className="space-y-10">
         {ctf.length > 0 && (
           <div>
-            <h2 className="mb-4 font-doto text-lg font-medium md:text-xl">CTF Writeups</h2>
+            <h2 className="mb-4 font-mono text-lg font-medium md:text-xl">CTF Writeups</h2>
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               {ctf.map((entry, index) => (
                 <WriteupCard key={entry.slug} entry={entry} index={index} />
@@ -112,7 +112,7 @@ const Writeups = () => {
         )}
 
         <div>
-          <h2 className="mb-4 font-doto text-lg font-medium md:text-xl">Audits</h2>
+          <h2 className="mb-4 font-mono text-lg font-medium md:text-xl">Audits</h2>
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             {audits.map((entry, index) => (
               <WriteupCard key={entry.slug} entry={entry} index={index} />
@@ -120,7 +120,7 @@ const Writeups = () => {
           </div>
         </div>
 
-        <p className="border-t border-black/8 pt-6 font-space-mono text-xs leading-relaxed text-muted-foreground dark:border-white/8 md:text-sm">
+        <p className="border-t border-black/8 pt-6 font-sans text-xs leading-relaxed text-muted-foreground dark:border-white/8 md:text-sm">
           I&apos;ve also completed several private audits across DeFi and ZKP
           protocols for{" "}
           <a
