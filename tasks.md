@@ -68,13 +68,15 @@ Legend: `[ ]` todo · `[~]` in progress · `[x]` done · `[?]` needs Ashiq's dec
 - [x] QuietOdds and Parallax screenshots on their project panes (Parallax bars moved to `./numbers`)
 - [x] Status bar: all-time contributions (`contribs · all time`) and LinkedIn followers (~3k, manual) instead of the 256-day total and CodeHawks rank
 
-## 6. Themes
-- [ ] Dark (default)
-- [ ] Light
-- [ ] Wolf of Wall Street: money green + gold, Bodoni headlines, stock-ticker marquee
-- [ ] Red Bull F1 (full fan mode): navy/red/yellow livery, carbon texture, skewed Titillium italics, giant #1 watermark + livery sash, "RED BULL RACING · max #1" fan tag, start-lights intro, rev lights that fill with scroll (limiter flash at 100%), DRS indicator that opens on fast scroll, projects as a timing tower, sections renamed SECTOR 1/2/3 · PIT WALL · CHEQUERED FLAG, chequered borders, purple racing line + chequered flag on the Merkle root, tyre-compound status dots, race-control marquee with Max lines, team-radio toasts
-- [ ] JARVIS (Avengers): cyan HUD, corner brackets, scanlines, boot-log intro, arc-reactor rings around the Merkle root, diagnostics marquee
+## 6. Themes  ✓ done 2026-12-02
+- [x] Dark (default regardless of OS)
+- [x] Light
+- [x] Wolf of Wall Street: money green + gold, Bodoni italic headlines, stock-ticker marquee
+- [x] Red Bull F1 (full fan mode): livery colours, carbon texture, slanted Titillium italics, #1 watermark + livery sash, RED BULL RACING fan tag, start-lights intro, rev lights that fill with scroll (limiter flash), DRS light that opens on fast scroll, timing tower in the hero (lap = all-time contributions), SECTOR/GRID/PIT WALL/CHEQUERED FLAG labels, chequered borders, purple racing line + chequered flag on the Merkle root, tyre-compound dots, race-control marquee with Max lines, team-radio toasts
+- [x] JARVIS (Avengers): cyan HUD, corner brackets, scanlines, glow, boot-log intro, arc-reactor rings around the Merkle root, diagnostics marquee, "sir" toasts
 - [x] Each themed skin's marquee built from live data (see §2)
+- [x] Intros only on a visitor's pick (not on restore) and skipped with reduced motion
+- [ ] Ashiq: click through the intros in a real browser (headless screenshots can't trigger them)
 
 ## 7. Polish & ship
 - [ ] Mobile pass (single column, status bar static, Merkle scales down)
