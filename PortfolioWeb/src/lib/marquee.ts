@@ -12,7 +12,8 @@ import { siteConfig } from "@/site.config";
 export interface MarqueeData {
   source: "github" | "unavailable";
   root: string;
-  total: number;
+  /** All-time contributions; null when GitHub didn't return it. */
+  lifetime: number | null;
   streak: number;
   findings: { high: number; reports: number };
   ethglobal: number;
@@ -40,7 +41,7 @@ const short = (hex: string) => `0x${hex.slice(0, 8)}`;
 export function marqueeFor(skin: SkinId, d: MarqueeData): MarqueeSet | null {
   const { security } = siteConfig;
   const live = d.source === "github";
-  const contribs = live ? String(d.total) : "—";
+  const contribs = live && d.lifetime !== null ? d.lifetime.toLocaleString("en") : null;
 
   switch (skin) {
     case "wolf":
@@ -56,7 +57,7 @@ export function marqueeFor(skin: SkinId, d: MarqueeData): MarqueeSet | null {
           { key: "ETHG", value: String(d.ethglobal), delta: "▲" },
           { key: "CH-FF", value: security.codehawksRank },
           { key: "ROOT", value: short(d.root) },
-          { key: "CONTRIBS", value: contribs, delta: live ? "▲" : undefined },
+          { key: "CONTRIBS", value: contribs ?? "—", delta: contribs ? "▲" : undefined },
         ],
       };
 
@@ -69,7 +70,7 @@ export function marqueeFor(skin: SkinId, d: MarqueeData): MarqueeSet | null {
           { key: "FASTEST LAP", value: `PARALLAX ${fact("parallax", "throughput").toUpperCase()}` },
           { key: "GREEN", value: `QUIETODDS ${fact("quietodds", "tests")} TESTS` },
           { key: "TRACK LIMITS", value: `${security.writeupsCount} FINDINGS REPORTED · ${d.findings.high} HIGHS` },
-          { key: "CONTRIBS", value: live ? `${d.total} LAPS COMPLETED` : "TIMING UNAVAILABLE" },
+          { key: "CONTRIBS", value: contribs ? `${contribs} LAPS COMPLETED` : "TIMING UNAVAILABLE" },
           ...(live && d.streak > 1 ? [{ key: "STINT", value: `${d.streak} DAYS NO PIT STOP` }] : []),
           { key: "ROOT", value: short(d.root) },
           { key: "RADIO", value: '"SIMPLY LOVELY."' },
@@ -92,7 +93,7 @@ export function marqueeFor(skin: SkinId, d: MarqueeData): MarqueeSet | null {
           { key: "QUIETODDS", value: `${fact("quietodds", "tests")} TESTS` },
           { key: "ZK-AFTERLIFE", value: "PROOF VERIFIED" },
           { key: "FINDINGS", value: `${security.writeupsCount} CATALOGUED · ${d.findings.high} HIGH` },
-          { key: "CONTRIBS", value: live ? `${d.total} · ${d.streak}D STREAK` : "TELEMETRY OFFLINE" },
+          { key: "CONTRIBS", value: contribs ? `${contribs} ALL TIME · ${d.streak}D STREAK` : "TELEMETRY OFFLINE" },
           { key: "POWER", value: "100%" },
         ],
       };

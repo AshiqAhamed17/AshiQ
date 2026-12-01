@@ -72,7 +72,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           data={{
             source: live.source,
             root: live.root,
-            total: live.total,
+            lifetime: live.lifetime,
             streak: live.streak,
             findings: live.findings,
             ethglobal: live.ethglobal,
@@ -84,8 +84,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           data={{
             source: live.source,
             root: live.root,
-            total: live.total,
-            days: live.days.length,
+            lifetime: live.lifetime,
             sparkline: live.sparkline,
             ethglobal: live.ethglobal,
           }}

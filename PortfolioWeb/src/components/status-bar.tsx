@@ -7,28 +7,29 @@ import { siteConfig } from "@/site.config";
 export interface StatusData {
   source: "github" | "unavailable";
   root: string;
-  total: number;
-  days: number;
+  /** All-time contributions (null when GitHub is unavailable). */
+  lifetime: number | null;
   sparkline: number[];
   ethglobal: number;
 }
 
 /**
- * Fixed footer, hancore-style. Contribution total and root are the same
- * numbers the Merkle tree commits to. Sector colours apply in the f1 skin.
+ * Fixed footer, hancore-style: all-time GitHub contributions, the Merkle
+ * root of the last 256 days, and the 60-day sparkline. Sector colours apply
+ * in the f1 skin.
  */
 export default function StatusBar({ data }: { data: StatusData }) {
   const skin = useSkin();
   const live = data.source === "github";
   const max = Math.max(1, ...data.sparkline);
-  const { identity, security } = siteConfig;
+  const { identity, security, linkedinFollowers } = siteConfig;
 
   const cells: { label: string; value: string; sector?: "p" | "g" | "y"; className?: string }[] = [
     { label: identity.name, value: identity.handle.toUpperCase(), className: "tracking-[0.08em]" },
     { label: "ethglobal", value: String(data.ethglobal), sector: "g" },
     { label: "writeups", value: security.writeupsCount },
-    { label: "codehawks", value: security.codehawksRank, sector: "y" },
-    { label: `contribs · ${data.days}d`, value: live ? data.total.toLocaleString("en") : "—", sector: "p" },
+    { label: "linkedin", value: linkedinFollowers, sector: "y" },
+    { label: "contribs · all time", value: data.lifetime !== null ? data.lifetime.toLocaleString("en") : "—", sector: "p" },
     { label: "root", value: `0x${data.root.slice(0, 8)}` },
     { label: "theme", value: SKINS.find((s) => s.id === skin)?.label ?? skin },
   ];

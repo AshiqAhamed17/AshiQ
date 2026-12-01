@@ -1,6 +1,7 @@
 /**
- * GitHub data for the live parts of the site, fetched in ONE GraphQL request
- * and cached by Next for an hour. Every function degrades to `null` when the
+ * GitHub data for the live parts of the site: one GraphQL request for the
+ * snapshot plus one for the all-time contribution total, cached by Next for
+ * an hour. Every function degrades to `null` when the
  * token is missing or GitHub is down; callers must render without it.
  */
 import "server-only";
@@ -20,6 +21,8 @@ export interface GitHubSnapshot {
   days: Day[];
   publicRepos: number;
   followers: number;
+  /** All contributions since the account was created; null if that query failed. */
+  lifetimeContributions: number | null;
   /** Keyed by "owner/name" as passed in. Missing or private repos are absent. */
   repos: Record<string, RepoStats>;
 }
@@ -38,6 +41,7 @@ interface RepoNode {
 interface GraphResponse {
   data?: {
     user: {
+      createdAt: string;
       followers: { totalCount: number };
       repositories: { totalCount: number };
       contributionsCollection: {
@@ -58,6 +62,36 @@ export function dayRange(end: Date, count: number): string[] {
     out.push(isoDay(d));
   }
   return out;
+}
+
+async function graphql<T>(token: string, query: string, variables: Record<string, unknown>): Promise<T | null> {
+  const res = await fetch(ENDPOINT, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ query, variables }),
+    next: { revalidate: REVALIDATE_SECONDS },
+  });
+  if (!res.ok) return null;
+  return (await res.json()) as T;
+}
+
+/**
+ * GitHub caps a contributionsCollection at one year, so the all-time total
+ * is one aliased collection per calendar year since the account was created.
+ */
+async function fetchLifetimeContributions(token: string, username: string, createdAt: string, now: Date) {
+  const start = new Date(createdAt);
+  const fields: string[] = [];
+  for (let y = start.getUTCFullYear(), i = 0; y <= now.getUTCFullYear(); y++, i++) {
+    const from = new Date(Math.max(Date.UTC(y, 0, 1), start.getTime())).toISOString();
+    const to = (y === now.getUTCFullYear() ? now : new Date(Date.UTC(y + 1, 0, 1))).toISOString();
+    fields.push(`y${i}: contributionsCollection(from: "${from}", to: "${to}") { contributionCalendar { totalContributions } }`);
+  }
+  type Years = { data?: { user: Record<string, { contributionCalendar: { totalContributions: number } }> | null } };
+  const json = await graphql<Years>(token, `query($login: String!) { user(login: $login) { ${fields.join("\n")} } }`, { login: username });
+  const years = json?.data?.user;
+  if (!years) return null;
+  return Object.values(years).reduce((sum, y) => sum + y.contributionCalendar.totalContributions, 0);
 }
 
 export async function fetchGitHubSnapshot({
@@ -88,6 +122,7 @@ export async function fetchGitHubSnapshot({
 
   const query = `query($login: String!, $from: DateTime!, $to: DateTime!) {
     user(login: $login) {
+      createdAt
       followers { totalCount }
       repositories(ownerAffiliations: OWNER, privacy: PUBLIC) { totalCount }
       contributionsCollection(from: $from, to: $to) {
@@ -98,16 +133,8 @@ export async function fetchGitHubSnapshot({
   }`;
 
   try {
-    const res = await fetch(ENDPOINT, {
-      method: "POST",
-      headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ query, variables: { login: username, from, to } }),
-      next: { revalidate: REVALIDATE_SECONDS },
-    });
-    if (!res.ok) return null;
-
-    const json = (await res.json()) as GraphResponse;
-    const user = json.data?.user;
+    const json = await graphql<GraphResponse>(token, query, { login: username, from, to });
+    const user = json?.data?.user;
     if (!user) return null;
 
     const counts = new Map<string, number>();
@@ -118,7 +145,7 @@ export async function fetchGitHubSnapshot({
     const repoStats: Record<string, RepoStats> = {};
     repos.forEach((full, i) => {
       // A missing/private repo comes back null with a NOT_FOUND error; skip it.
-      const node = json.data?.[`r${i}`] as RepoNode | null | undefined;
+      const node = json?.data?.[`r${i}`] as RepoNode | null | undefined;
       if (node) repoStats[full] = { stars: node.stargazerCount, pushedAt: node.pushedAt, url: node.url };
     });
 
@@ -126,6 +153,7 @@ export async function fetchGitHubSnapshot({
       days: dates.map((date) => ({ date, count: counts.get(date) ?? 0 })),
       publicRepos: user.repositories.totalCount,
       followers: user.followers.totalCount,
+      lifetimeContributions: await fetchLifetimeContributions(token, username, user.createdAt, now).catch(() => null),
       repos: repoStats,
     };
   } catch {

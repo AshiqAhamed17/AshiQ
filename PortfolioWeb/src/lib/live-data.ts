@@ -25,6 +25,8 @@ export interface LiveData {
   root: string;
   /** Sum of `days` (the same window the root commits to). */
   total: number;
+  /** All-time contributions since the account was created; null when unavailable. */
+  lifetime: number | null;
   /** Last 60 daily counts, for the status-bar sparkline. */
   sparkline: number[];
   /** Days in the window with at least one contribution. */
@@ -82,6 +84,7 @@ export const getLiveData = cache(async (): Promise<LiveData> => {
     days,
     root: await merkleRoot(days),
     total: days.reduce((a, d) => a + d.count, 0),
+    lifetime: snapshot?.lifetimeContributions ?? null,
     sparkline: days.slice(-60).map((d) => d.count),
     activeDays: days.filter((d) => d.count > 0).length,
     streak: streakEndingToday(days),
