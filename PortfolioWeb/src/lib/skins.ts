@@ -22,9 +22,10 @@ export const isSkin = (v: unknown): v is SkinId =>
   typeof v === "string" && SKINS.some((s) => s.id === v);
 
 /**
- * Inlined into <head> so the saved skin is applied before first paint
- * (no flash of the default skin). Keep it tiny and dependency-free.
+ * Inlined into <head> so the right skin is applied before first paint (no
+ * flash of the default). A `?skin=redbull` (or `?skin=f1`) link wins over the
+ * saved choice and is remembered. Keep it tiny and dependency-free.
  */
-export const skinBootScript = `(function(){try{var k=localStorage.getItem(${JSON.stringify(
-  SKIN_STORAGE_KEY,
-)});if(${JSON.stringify(SKINS.map((s) => s.id))}.indexOf(k)>-1)document.documentElement.dataset.skin=k}catch(e){}})()`;
+export const skinBootScript = `(function(){try{var S=${JSON.stringify(
+  SKINS.map((s) => [s.id, s.label]),
+)},K=${JSON.stringify(SKIN_STORAGE_KEY)},q=new URLSearchParams(location.search).get("skin"),k=null;for(var i=0;i<S.length;i++)if(S[i][0]===q||S[i][1]===q)k=S[i][0];if(k)localStorage.setItem(K,k);else k=localStorage.getItem(K);for(var j=0;j<S.length;j++)if(S[j][0]===k)document.documentElement.dataset.skin=k}catch(e){}})()`;

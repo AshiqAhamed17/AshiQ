@@ -1,0 +1,61 @@
+"use client";
+
+import { useSkin } from "@/components/skin-picker";
+import { SKINS } from "@/lib/skins";
+import { siteConfig } from "@/site.config";
+
+export interface StatusData {
+  source: "github" | "unavailable";
+  root: string;
+  total: number;
+  days: number;
+  sparkline: number[];
+  ethglobal: number;
+}
+
+/**
+ * Fixed footer, hancore-style. Contribution total and root are the same
+ * numbers the Merkle tree commits to. Sector colours apply in the f1 skin.
+ */
+export default function StatusBar({ data }: { data: StatusData }) {
+  const skin = useSkin();
+  const live = data.source === "github";
+  const max = Math.max(1, ...data.sparkline);
+  const { identity, security } = siteConfig;
+
+  const cells: { label: string; value: string; sector?: "p" | "g" | "y"; className?: string }[] = [
+    { label: identity.name, value: identity.handle.toUpperCase(), className: "tracking-[0.08em]" },
+    { label: "ethglobal", value: String(data.ethglobal), sector: "g" },
+    { label: "writeups", value: security.writeupsCount },
+    { label: "codehawks", value: security.codehawksRank, sector: "y" },
+    { label: `contribs · ${data.days}d`, value: live ? data.total.toLocaleString("en") : "—", sector: "p" },
+    { label: "root", value: `0x${data.root.slice(0, 8)}` },
+    { label: "theme", value: SKINS.find((s) => s.id === skin)?.label ?? skin },
+  ];
+
+  return (
+    <footer className="status-bar static mt-20 border-t border-line bg-background/90 px-6 py-2.5 backdrop-blur-md md:fixed md:inset-x-0 md:bottom-0 md:mt-0 md:pb-[calc(10px+env(safe-area-inset-bottom,0px))]">
+      <div className="mx-auto flex max-w-[1140px] flex-wrap items-end gap-x-7 gap-y-3 md:flex-nowrap md:overflow-x-auto">
+        {cells.map((c) => (
+          <div key={c.label} className="shrink-0">
+            <small className="block text-[10px] tracking-[0.12em] text-dim uppercase">{c.label}</small>
+            <b className={`status-value font-medium tabular-nums ${c.className ?? ""}`} data-sector={c.sector}>
+              {c.value}
+            </b>
+          </div>
+        ))}
+        {live && (
+          <div
+            className="ml-auto hidden h-[22px] items-end gap-px md:flex"
+            role="img"
+            aria-label={`Contributions over the last ${data.sparkline.length} days (square-root scale)`}
+          >
+            {data.sparkline.map((v, i) => (
+              <i key={i} className="block w-0.5 bg-mute" style={{ height: `${2 + Math.sqrt(v / max) * 20}px` }} />
+            ))}
+          </div>
+        )}
+      </div>
+    </footer>
+  );
+}
