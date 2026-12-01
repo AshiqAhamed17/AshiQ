@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { buildTree, proofFor, toHex, verifyProof, type Day, type ProofStep } from "@/lib/merkle";
 import { useSkin } from "@/components/skin-picker";
+import { EVENTS, on } from "@/lib/site-events";
 
 interface Props {
   days: Day[];
@@ -314,11 +315,23 @@ export default function MerkleExplorer({ days, root, source }: Props) {
     setVerify({ state: "done", ...result });
   };
 
+  // "prove latest day" from the command palette.
+  const rootRef = useRef<HTMLDivElement>(null);
+  useEffect(
+    () =>
+      on<number>(EVENTS.merklePin, (i) => {
+        select(i < 0 ? n - 1 : i);
+        rootRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+        canvasRef.current?.focus({ preventScroll: true });
+      }),
+    [n],
+  );
+
   const proof: ProofStep[] | null = pin >= 0 && levels ? proofFor(levels, pin) : null;
   const doneDepth = verify.state === "running" ? verify.depth : verify.state === "done" ? depth : -1;
 
   return (
-    <div>
+    <div ref={rootRef}>
       <p className="mb-4 flex justify-between gap-2.5 text-xs text-dim">
         <span>
           merkle(github contributions) · {n} days · depth {depth}

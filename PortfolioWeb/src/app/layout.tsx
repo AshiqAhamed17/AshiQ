@@ -1,7 +1,13 @@
 import "./globals.css";
 import Script from "next/script";
 import type { Metadata, Viewport } from "next";
+import CommandPalette from "@/components/command-palette";
+import Marquee from "@/components/marquee";
+import StatusBar from "@/components/status-bar";
+import Toaster from "@/components/toaster";
+import TopBar from "@/components/top-bar";
 import { fontVariables } from "@/lib/fonts";
+import { getLiveData } from "@/lib/live-data";
 import { DEFAULT_SKIN, skinBootScript } from "@/lib/skins";
 import { getPersonSchema, getProfilePageSchema, getWebsiteSchema } from "@/lib/jsonLd";
 import { siteConfig } from "@/site.config";
@@ -47,7 +53,8 @@ export const viewport: Viewport = {
 
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const live = await getLiveData();
   const jsonLd = [{ "@context": "https://schema.org", ...getPersonSchema() }, getWebsiteSchema(), getProfilePageSchema()];
 
   return (
@@ -58,7 +65,33 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </head>
       <body>
+        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[90] focus:bg-inv focus:px-3 focus:py-2 focus:text-inv-foreground">
+          skip to content
+        </a>
+        <Marquee
+          data={{
+            source: live.source,
+            root: live.root,
+            total: live.total,
+            streak: live.streak,
+            findings: live.findings,
+            ethglobal: live.ethglobal,
+          }}
+        />
+        <TopBar />
         {children}
+        <StatusBar
+          data={{
+            source: live.source,
+            root: live.root,
+            total: live.total,
+            days: live.days.length,
+            sparkline: live.sparkline,
+            ethglobal: live.ethglobal,
+          }}
+        />
+        <CommandPalette />
+        <Toaster />
         {GA_ID && (
           <>
             <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
