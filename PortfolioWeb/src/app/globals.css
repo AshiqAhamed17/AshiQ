@@ -1,224 +1,161 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
 
-@custom-variant dark (&:is(.dark *));
-
-@utility container {
-  margin-inline: auto;
-  padding-inline: 2rem;
-  @media (width >= --theme(--breakpoint-sm)) {
-    max-width: none;
-  }
-  @media (width >= 1400px) {
-    max-width: 1400px;
-  }
-}
+/*
+ * Skins: <html data-skin="dark|light|wolf|f1|jarvis">. Dark is the default no
+ * matter the visitor's OS setting; `src/lib/skins.ts` restores their choice
+ * before first paint. Every skin defines the same tokens below.
+ *
+ * `dark:` utilities apply to every skin except light.
+ */
+@custom-variant dark (&:where([data-skin]:not([data-skin="light"]), [data-skin]:not([data-skin="light"]) *));
 
 @theme {
-  --font-inter: var(--font-inter);
-  --font-cera: var(--font-cera);
-  --font-doto: 'Doto', sans-serif;
-  --font-space-mono: var(--font-space-mono), monospace;
+  --font-sans: var(--font-plex), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, Menlo, monospace;
+  --font-display: var(--disp);
 
-  --text-sm: 0.8rem;
-  --text-base: 1rem;
-  --text-xl: 1.25rem;
-  --text-2xl: 1.563rem;
-  --text-3xl: 1.953rem;
-  --text-4xl: 2.441rem;
-  --text-5xl: 3.052rem;
+  /* skin tokens */
+  --color-background: var(--bg);
+  --color-foreground: var(--fg);
+  --color-panel: var(--panel);
+  --color-panel-2: var(--panel2);
+  --color-soft: var(--soft);
+  --color-mute: var(--mute);
+  --color-dim: var(--dim);
+  --color-line: var(--line);
+  --color-inv: var(--inv-bg);
+  --color-inv-foreground: var(--inv-fg);
 
-  --color-border: hsl(var(--border));
-  --color-input: hsl(var(--input));
-  --color-ring: hsl(var(--ring));
-  --color-background: hsl(var(--background));
-  --color-foreground: hsl(var(--foreground));
-  --color-tx-accent: hsl(Var(--accent-text));
+  /* trust model: hidden / public / trusted / proven, plus severity */
+  --color-hidden: var(--hidden);
+  --color-public: var(--public);
+  --color-trusted: var(--trusted);
+  --color-proven: var(--proven);
+  --color-sev: var(--sev);
 
-  --color-primary: hsl(var(--primary));
-  --color-primary-foreground: hsl(var(--primary-foreground));
+  /* shadcn-style names still used by the writeups pages */
+  --color-border: var(--line);
+  --color-input: var(--line);
+  --color-ring: var(--fg);
+  --color-card: var(--panel);
+  --color-card-foreground: var(--fg);
+  --color-popover: var(--panel);
+  --color-popover-foreground: var(--fg);
+  --color-primary: var(--inv-bg);
+  --color-primary-foreground: var(--inv-fg);
+  --color-secondary: var(--panel2);
+  --color-secondary-foreground: var(--fg);
+  --color-muted: var(--panel2);
+  --color-muted-foreground: var(--mute);
+  --color-accent: var(--panel2);
+  --color-accent-foreground: var(--fg);
+  --color-destructive: var(--sev);
+  --color-destructive-foreground: var(--fg);
 
-  --color-secondary: hsl(var(--secondary));
-  --color-secondary-foreground: hsl(var(--secondary-foreground));
-
-  --color-destructive: hsl(var(--destructive));
-  --color-destructive-foreground: hsl(var(--destructive-foreground));
-
-  --color-muted: hsl(var(--muted));
-  --color-muted-foreground: hsl(var(--muted-foreground));
-
-  --color-accent: hsl(var(--accent));
-  --color-accent-foreground: hsl(var(--accent-foreground));
-
-  --color-popover: hsl(var(--popover));
-  --color-popover-foreground: hsl(var(--popover-foreground));
-
-  --color-card: hsl(var(--card));
-  --color-card-foreground: hsl(var(--card-foreground));
-
-  --radius-base: 4px;
-
-  --shadow-dark: 4px 4px 0px 0px rgba(0, 0, 0, 1);
-  --shadow-light: 4px 4px 0px 0px rgba(255, 255, 255, 1);
-
-  --translate-boxShadowX: 4px;
-  --translate-boxShadowY: 4px;
-
-  --animate-wave: wave 1s ease-in-out 1;
-  --animate-wave-slow: wave 1.5s ease-in-out 1;
-
-  @keyframes wave {
-    0%,
-    100% {
-      transform: rotate(0deg);
-    }
-    20% {
-      transform: rotate(20deg);
-    }
-    40% {
-      transform: rotate(-15deg);
-    }
-    60% {
-      transform: rotate(15deg);
-    }
-    80% {
-      transform: rotate(-10deg);
-    }
-  }
+  --radius-base: 0px;
 }
 
-/*
-  The default border color has changed to `currentcolor` in Tailwind CSS v4,
-  so we've added these compatibility styles to make sure everything still
-  looks the same as it did with Tailwind CSS v3.
+/* ── skins ─────────────────────────────────────────────────────────────── */
 
-  If we ever want to remove these styles, we need to add an explicit border
-  color utility to any element that depends on these defaults.
-*/
+:root,
+[data-skin="dark"] {
+  color-scheme: dark;
+  --bg: #0c0c0b; --panel: #10100e; --panel2: #151512;
+  --fg: #e8e4da; --soft: #cfcbc1; --mute: #8a867c; --dim: #55524b;
+  --line: #2a2925; --dot: #1c1b18;
+  --inv-bg: #e8e4da; --inv-fg: #0c0c0b; --tree: #e8e4da;
+  --hidden: #a78bfa; --public: #7cb4f5; --trusted: #e3b35c; --proven: #7fd18b; --sev: #ef7b6b;
+  --disp: var(--font-jetbrains), ui-monospace, monospace;
+  --disp-case: uppercase; --disp-track: -0.035em;
+}
+
+[data-skin="light"] {
+  color-scheme: light;
+  --bg: #f3f3ef; --panel: #fbfbf8; --panel2: #eeeee9;
+  --fg: #151513; --soft: #2f2e2a; --mute: #66645d; --dim: #9a978e;
+  --line: #dad8d0; --dot: #e2e0d8;
+  --inv-bg: #151513; --inv-fg: #f3f3ef; --tree: #151513;
+  --hidden: #6d4fd6; --public: #2563b8; --trusted: #9a6200; --proven: #1d7f45; --sev: #c23b2a;
+}
+
+[data-skin="wolf"] {
+  color-scheme: dark;
+  --bg: #05130c; --panel: #081b11; --panel2: #0c2417;
+  --fg: #f2e7c9; --soft: #dcd2b4; --mute: #9aa48a; --dim: #5d6b55;
+  --line: #1d3a29; --dot: #0f2619;
+  --inv-bg: #d9b54a; --inv-fg: #05130c; --tree: #d9b54a;
+  --hidden: #c4a7ff; --public: #8cc3ff; --trusted: #d9b54a; --proven: #6ee49a; --sev: #ff7a66;
+  --disp: var(--font-bodoni), Didot, Georgia, serif;
+  --disp-case: none; --disp-track: -0.02em;
+}
+
+[data-skin="f1"] {
+  color-scheme: dark;
+  --bg: #0a1430; --panel: #0e1a3c; --panel2: #132250;
+  --fg: #f4f5fa; --soft: #d6dae8; --mute: #8e97b5; --dim: #56608a;
+  --line: #1e2c5c; --dot: #111d44;
+  --inv-bg: #ffc906; --inv-fg: #0a1430; --tree: #f4f5fa;
+  --hidden: #b08cff; --public: #6fb6ff; --trusted: #ffc906; --proven: #3ddc84; --sev: #ff2d55;
+  --rb: #db0a40; --rb-yellow: #ffc906; --purple: #b44dff;
+  --disp: var(--font-titillium), system-ui, sans-serif;
+  --disp-case: uppercase; --disp-track: -0.01em;
+}
+
+[data-skin="jarvis"] {
+  color-scheme: dark;
+  --bg: #02070d; --panel: #04101a; --panel2: #061826;
+  --fg: #d9f6ff; --soft: #a9dff0; --mute: #5fa6bf; --dim: #2f6478;
+  --line: #0f3346; --dot: #06202c;
+  --inv-bg: #4fd8ff; --inv-fg: #02070d; --tree: #4fd8ff;
+  --hidden: #c59bff; --public: #4fd8ff; --trusted: #ffb648; --proven: #62ffb5; --sev: #ff5f5f;
+  --disp: var(--font-rajdhani), system-ui, sans-serif;
+  --disp-case: uppercase; --disp-track: 0.04em;
+}
+
+/* ── base ──────────────────────────────────────────────────────────────── */
+
 @layer base {
   *,
   ::after,
   ::before,
   ::backdrop,
   ::file-selector-button {
-    border-color: var(--color-gray-200, currentcolor);
-  }
-}
-
-@utility button-highlighted-shadow {
-  box-shadow: inset 0 2px 0 rgba(0, 0, 0, 0.08);
-
-  .dark & {
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.15),
-      inset 0 -1px 0 rgba(0, 0, 0, 0.3),
-      0 1px 4px rgba(0, 0, 0, 0.4);
-  }
-}
-
-@layer base {
-  :root {
-    --selection-background: black;
-    --selection-color: white;
-    --expo-out: cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  .dark {
-    --selection-background: white;
-    --selection-color: black;
-  }
-  ::selection {
-    background-color: var(--selection-background);
-    color: var(--selection-color);
-  }
-  p,
-  li {
-    font-family: var(--font-inter);
-    font-size: 16px;
+    border-color: var(--line);
   }
 
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    font-weight: 700;
-    font-family: var(--font-cera);
-  }
-}
-
-@layer base {
-  :root {
-    --background: 0 0% 100%;
-    --foreground: 0 0% 3.9%;
-
-    --card: 0 0% 100%;
-    --card-foreground: 0 0% 3.9%;
-
-    --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 3.9%;
-
-    --primary: 0 0% 9%;
-    --primary-foreground: 0 0% 98%;
-
-    --secondary: 0 0% 96.1%;
-    --secondary-foreground: 0 0% 9%;
-
-    --muted: 0 0% 96.1%;
-    --muted-foreground: 0 0% 45.1%;
-
-    --accent: 0 0% 96.1%;
-    --accent-foreground: 0 0% 9%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-
-    --border: 0 0% 89.8%;
-    --input: 0 0% 89.8%;
-    --ring: 0 0% 3.9%;
-
-    --radius: 0.5rem;
-    --accent-text: 345 85% 60%; /* HSL equivalent of #EE4865 */
+  html {
+    background: var(--bg);
   }
 
-  .dark {
-    --background: 200 12% 4.9%;
-    --foreground: 0 0% 98%;
-
-    --card: 0 0% 3.9%;
-    --card-foreground: 0 0% 98%;
-
-    --popover: 0 0% 3.9%;
-    --popover-foreground: 0 0% 98%;
-
-    --primary: 0 0% 98%;
-    --primary-foreground: 0 0% 9%;
-
-    --secondary: 0 0% 14.9%;
-    --secondary-foreground: 0 0% 98%;
-
-    --muted: 0 0% 14.9%;
-    --muted-foreground: 0 0% 63.9%;
-
-    --accent: 0 0% 14.9%;
-    --accent-foreground: 0 0% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-
-    --border: 0 0% 14.9%;
-    --input: 0 0% 14.9%;
-    --ring: 0 0% 83.1%;
-    --accent-text: 42 100% 50%; /* HSL equivalent of #FFAB00 */
-  }
-}
-
-@layer base {
-  * {
-    @apply border-border;
-  }
   body {
-    @apply bg-background text-foreground;
+    background-color: var(--bg);
+    background-image: radial-gradient(var(--dot) 1px, transparent 1px);
+    background-size: 22px 22px;
+    color: var(--fg);
+    font-family: var(--font-mono);
+    font-size: 13.5px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.35s, color 0.35s;
+  }
+
+  ::selection {
+    background: var(--fg);
+    color: var(--bg);
+  }
+
+  :focus-visible {
+    outline: 1px dashed var(--fg);
+    outline-offset: 3px;
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
