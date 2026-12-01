@@ -76,7 +76,7 @@ Legend: `[ ]` todo · `[~]` in progress · `[x]` done · `[?]` needs Ashiq's dec
 - [x] JARVIS (Avengers): cyan HUD, corner brackets, scanlines, glow, boot-log intro, arc-reactor rings around the Merkle root, diagnostics marquee, "sir" toasts
 - [x] Each themed skin's marquee built from live data (see §2)
 - [x] Intros only on a visitor's pick (not on restore) and skipped with reduced motion
-- [ ] Ashiq: click through the intros in a real browser (headless screenshots can't trigger them)
+- [x] Ashiq checked both intros on the live site (2026-12-02): working
 
 ## 7. Polish & ship  ✓ live 2026-12-02 at https://ashqq.vercel.app
 - [x] Fix intermittent "Module not found … next/font/google" build error: fonts self-hosted with next/font/local (2026-12-02)
