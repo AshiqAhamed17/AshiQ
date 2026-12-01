@@ -1,5 +1,6 @@
 import ProjectPane from "@/components/sections/project-pane";
 import SectionHeading from "@/components/sections/section-heading";
+import { getDeepDive } from "@/content/work";
 import type { LiveData } from "@/lib/live-data";
 import { siteConfig } from "@/site.config";
 
@@ -11,7 +12,7 @@ export default function Projects({ live, renderedAt }: { live: LiveData; rendere
       <SectionHeading title="Projects" sector="SECTOR 1" note={`${projects.length} deep · ${alsoBuilt.length} more below`} />
       <div className="grid gap-[18px]">
         {projects.map((p) => (
-          <ProjectPane key={p.slug} project={p} repo={live.repos[p.slug]} renderedAt={renderedAt} />
+          <ProjectPane key={p.slug} project={p} repo={live.repos[p.slug]} renderedAt={renderedAt} hasDeepDive={!!getDeepDive(p.slug)} />
         ))}
       </div>
 

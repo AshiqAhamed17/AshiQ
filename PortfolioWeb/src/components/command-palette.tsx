@@ -34,6 +34,7 @@ export default function CommandPalette() {
     return [
       { label: "projects", group: "jump", run: go("projects") },
       ...projects.map((p) => ({ label: p.title.toLowerCase(), group: "project", run: go(`project-${p.slug}`) })),
+      ...projects.map((p) => ({ label: `${p.title.toLowerCase()} deep dive`, group: "page", run: () => router.push(`/work/${p.slug}`) })),
       { label: "findings", group: "jump", run: go("findings") },
       { label: "experience", group: "jump", run: go("experience") },
       { label: "contact", group: "jump", run: go("contact") },

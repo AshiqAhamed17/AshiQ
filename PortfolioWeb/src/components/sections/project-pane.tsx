@@ -2,6 +2,7 @@
 
 import { useId, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import type { MainProject, TrustKind, TrustRow } from "@/site.config";
 import type { LiveRepo } from "@/lib/live-data";
 
@@ -66,9 +67,11 @@ export default function ProjectPane({
   project: p,
   repo,
   renderedAt,
+  hasDeepDive,
 }: {
   project: MainProject;
   repo?: LiveRepo;
+  hasDeepDive: boolean;
   /** Server render time, so the relative date can't mismatch on hydration. */
   renderedAt: number;
 }) {
@@ -147,6 +150,11 @@ export default function ProjectPane({
                     {l.label}
                   </a>
                 ))}
+                {hasDeepDive && (
+                  <Link href={`/work/${p.slug}`} className="border-b border-foreground text-foreground">
+                    deep dive →
+                  </Link>
+                )}
               </div>
             </div>
             <div className="min-w-0 self-center">
