@@ -33,14 +33,13 @@ Legend: `[ ]` todo · `[~]` in progress · `[x]` done · `[?]` needs Ashiq's dec
 - [x] Writeups list stays sourced live from GitHub (`src/lib/writeups.ts`)
 - [x] Graceful fallback when `GITHUB_TOKEN` or the API is unavailable ("github unavailable", "—", never fake zeros); tested by building without the token
 - [x] `?skin=redbull` style links open the site in a skin
-- [?] Obscura's GitHub repo isn't public under AshiqAhamed17 (404); it links the live app until Ashiq shares the repo URL
 
 ## 3. Home page
 - [ ] Top bar: wordmark, nav, theme picker, ⌘K button
 - [ ] Hero: typed `whoami` prompt, name, tagline, lede, minimal sub-line, CTAs, live IST clock
 - [x] Merkle proof explorer: hover path, click → inclusion proof (sibling hashes), verify animation, keyboard support, commit bars + month ticks, idle pulses (built in §2)
 - [ ] Projects: QuietOdds, Parallax, ZK-AfterLife as tabbed panes (overview / trust-model or numbers / flow)
-- [ ] Also built: ZK-ExplorX, TSender, ZK-mixer, Obscura
+- [ ] Also built: ZK-ExplorX, TSender, ZK-mixer (Obscura dropped: QuietOdds is its successor)
 - [ ] findings.log with severity filter
 - [ ] Experience (Bipolar Factory, Hooman Digital, education) + hackathons table
 - [ ] Private witness (open questions)

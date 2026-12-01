@@ -303,12 +303,6 @@ export const siteConfig = {
       blurb: "A Noir zkSNARK mixer, built to learn commitments and nullifiers properly.",
       href: `${GH}/zk-mixer`,
     },
-    {
-      title: "Obscura Protocol",
-      blurb: "Private prediction market. SP1 proves solvency before payouts unlock. ETHOnline 2026.",
-      // The repo isn't public under this account yet; link the live app.
-      href: "https://obscura-markets.vercel.app/",
-    },
   ] satisfies SecondaryProject[],
 
   // ── Security ──────────────────────────────────────────────────────────────
@@ -355,7 +349,7 @@ export const siteConfig = {
   // ── Hackathons & programmes ───────────────────────────────────────────────
   //  `ethglobal: true` entries are counted for the status bar.
   hackathons: [
-    { event: "ETHGlobal ETHOnline 2026", result: "Obscura", ethglobal: true },
+    { event: "ETHGlobal ETHOnline 2026", result: "participant", ethglobal: true },
     { event: "ETHGlobal Mumbai 2026", result: "QuietOdds", ethglobal: true },
     { event: "ETHMumbai 2026", result: "attended" },
     { event: "ETHGlobal New Delhi 2025", result: "ZK-AfterLife", ethglobal: true },

@@ -127,9 +127,9 @@ uses them.
    - Tech line (plain text, not badges), links: `repo · live · deep dive →`.
    - Screenshot where available (`public/project-imgs/*`), styled like a
      terminal `ls shots/` frame.
-3. **Also built** — compact list: **ZK-ExplorX, TSender, ZK-mixer, Obscura
-   Protocol** (one line each + links). Order as listed (Ashiq's ranking; Obscura
-   placement is the builder's call within this list).
+3. **Also built** — compact list: **ZK-ExplorX, TSender, ZK-mixer** (one line
+   each + links), in that order. Obscura is not mentioned anywhere: QuietOdds is
+   its successor.
 4. **Security** (`findings.log`) — log-style list of top findings from
    `writeups.ts` (severity tag, project, one-line finding), stats line
    `20+ writeups · Code4rena · Sherlock · Cantina · CodeHawks First Flight #444`,
@@ -148,7 +148,7 @@ uses them.
    - ETHGlobal New Delhi 2025 — ZK-AfterLife
    - ETHGlobal Mumbai 2026 — QuietOdds
    - ETHMumbai 2026 — attended (no project)
-   - ETHGlobal ETHOnline 2026 — Obscura Protocol
+   - ETHGlobal ETHOnline 2026 — participant (no project named)
    - Plus: Atrium Academy UIH-9 student; 2nd place 24h CP hackathon.
 7. **Currently exploring** — the README's "private witness" open questions
    (leakage in small shielded pools, MEV pricing at the hook, verified circuits
@@ -194,8 +194,7 @@ hackathons, exploring, contact. Drop `skills`, `stats`, `research`, `intros`.
 
 Exact fonts and hex values within §5; animation details; Merkle tree rendering
 technique (SVG vs canvas) and leaf→tree layout; whether to keep the visitor
-counter; component structure; wordmark text; Obscura's position within "also
-built"; OG image refresh (nice-to-have).
+counter; component structure; wordmark text; OG image refresh (nice-to-have).
 
 ## 10. Decisions after the first draft (approved 2026-12-01)
 
