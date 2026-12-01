@@ -13,13 +13,15 @@ Legend: `[ ]` todo · `[~]` in progress · `[x]` done · `[?]` needs Ashiq's dec
 - [x] Themes: 5 total (Dark default, Light, Wolf of Wall Street, Red Bull F1, JARVIS)
 - [ ] Final sign-off on the design doc → write the build plan
 
-## 1. Foundation
-- [ ] Strip old look: pixel fonts (Doto, Geist Pixel, Press Start, Space Mono, Cera), 👋, haptics, click sounds, social hover cards, Porsche avatar, skills badge wall, floating pill nav
-- [ ] Remove unused routes: `/blogs`, `/newsletter`, `/research`, `/hackathons`; redirect `/projects` → `/#projects`, `/experience` → `/#experience`
-- [ ] Remove unused API routes and dependencies
-- [ ] New fonts: JetBrains Mono (chrome / data) + IBM Plex Sans (prose)
-- [ ] Theme system: tokens per skin, dark by default regardless of OS, choice remembered per visitor, no flash on load
-- [ ] Rewrite `site.config.ts` content model (projects with tabs / trust model / flow / metrics, experience, hackathons, open questions, contact)
+## 1. Foundation  ✓ done 2026-12-01 (branch `redesign`)
+- [x] Strip old look: pixel fonts (Doto, Geist Pixel, Press Start, Space Mono, Cera), 👋, haptics, click sounds, social hover cards, Porsche avatar, skills badge wall, floating pill nav
+- [x] Remove unused routes: `/blogs`, `/newsletter`, `/research`, `/hackathons`; redirect `/projects` → `/#projects`, `/experience` → `/#experience`
+- [x] Remove unused API routes and dependencies (40 packages)
+- [x] New fonts: JetBrains Mono (chrome / data) + IBM Plex Sans (prose); skin display faces load on demand
+- [x] Theme system: tokens per skin, dark by default regardless of OS, choice remembered per visitor, no flash on load
+- [x] Rewrite `site.config.ts` content model (projects with tabs / trust model / flow / metrics, experience, hackathons, open questions, contact)
+- [x] Also fixed: robots.txt pointed at another person's domain; site URL pointed at GitHub instead of the portfolio; ESLint config crashed on load
+- [ ] Leftover lint errors (`any` types) in `src/lib/github.ts`, `src/app/writeups/[slug]/page.tsx`, `src/components/blog/mdx-components.tsx`; these files get rewritten in §2 and §5
 
 ## 2. Data-driven pieces (real data, never hard-coded)
 - [ ] GitHub contributions → Merkle tree leaves (last 256 days), labelled `merkle(github contributions)`
