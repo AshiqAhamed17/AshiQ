@@ -49,6 +49,6 @@ describe("marquee", () => {
 
   test("project facts come from site config", () => {
     expect(text("wolf", data)).toContain("194K ev/s");
-    expect(text("f1", data)).toContain("QUIETODDS 169 TESTS");
+    expect(text("f1", data)).toContain("QUIETODDS 177 TESTS");
   });
 });

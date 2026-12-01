@@ -49,7 +49,7 @@ export function marqueeFor(skin: SkinId, d: MarqueeData): MarqueeSet | null {
         items: [
           { key: "QODD", value: `${fact("quietodds", "tests")} tests`, delta: "▲" },
           { key: "PRLX", value: fact("parallax", "throughput"), delta: `▲ ${fact("parallax", "gain").replace("+", "")}` },
-          { key: "TAIL", value: fact("parallax", "tail"), delta: "▼" },
+          { key: "MAX", value: fact("parallax", "worst case"), delta: "▼" },
           { key: "ZKAL", value: `proof ${fact("zk-afterlife", "proof")}`, delta: "✓" },
           { key: "FINDINGS", value: security.writeupsCount, delta: "▲" },
           { key: "HIGHS", value: String(d.findings.high), delta: "▲" },
@@ -65,7 +65,7 @@ export function marqueeFor(skin: SkinId, d: MarqueeData): MarqueeSet | null {
         label: "RACE CONTROL",
         items: [
           { key: "DRS", value: "ENABLED" },
-          { key: "PURPLE SECTOR", value: `PARALLAX TAIL ${fact("parallax", "tail").toUpperCase()}` },
+          { key: "PURPLE SECTOR", value: `PARALLAX WORST CASE ${fact("parallax", "worst case").toUpperCase()}` },
           { key: "FASTEST LAP", value: `PARALLAX ${fact("parallax", "throughput").toUpperCase()}` },
           { key: "GREEN", value: `QUIETODDS ${fact("quietodds", "tests")} TESTS` },
           { key: "TRACK LIMITS", value: `${security.writeupsCount} FINDINGS REPORTED · ${d.findings.high} HIGHS` },
@@ -89,7 +89,7 @@ export function marqueeFor(skin: SkinId, d: MarqueeData): MarqueeSet | null {
           { key: "ARC ROOT", value: `${short(d.root)} · STABLE` },
           { key: "THREAT MODELS", value: `LOADED · ${siteConfig.projects.filter((p) => p.detail.tab === "trust-model").length}` },
           { key: "PARALLAX", value: `${fact("parallax", "throughput").toUpperCase()} · NOMINAL` },
-          { key: "QUIETODDS", value: `${fact("quietodds", "tests")}/${fact("quietodds", "tests")} TESTS` },
+          { key: "QUIETODDS", value: `${fact("quietodds", "tests")} TESTS` },
           { key: "ZK-AFTERLIFE", value: "PROOF VERIFIED" },
           { key: "FINDINGS", value: `${security.writeupsCount} CATALOGUED · ${d.findings.high} HIGH` },
           { key: "CONTRIBS", value: live ? `${d.total} · ${d.streak}D STREAK` : "TELEMETRY OFFLINE" },
