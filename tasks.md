@@ -92,3 +92,15 @@ Legend: `[ ]` todo · `[~]` in progress · `[x]` done · `[?]` needs Ashiq's dec
 - [x] `redesign` fast-forwarded into `main` and deployed to production; smoke-tested all routes, live data confirmed
 - [ ] Rotate the GitHub token pasted in chat on 2026-12-02 (it's now in Vercel and .env.local): create a fresh read-only token, then `vercel env update GITHUB_TOKEN --environment production` and update .env.local
 - [ ] Update `linkedinFollowers` in site.config.ts when it changes
+
+## 8. Share links + content system  ✓ built 2026-12-02 (on `redesign`)
+- [x] `/s/<theme>` share links (no flash, remembered), themed link-preview card per skin, ⌘K "copy link in this theme"; canonical stays `/`
+- [x] MDX content in `content/` with validated frontmatter, templates (`_template.mdx`), drafts visible in dev only (tests: 21/21)
+- [x] `/writing` (+ posts), hidden from the nav until the first post
+- [x] CTF series: `/writeups/ctf/<series>` with solved/total progress (Damn Vulnerable DeFi, 18) and series cards on `/writeups`
+- [x] Advent of Code: `/aoc/2026` calendar (real unlock times, stars, Rust runtime, Lean status) and day pages with notes + rust/lean code tabs pulled from the solutions repo
+- [x] `/log` (everything newest first, tag/kind filters), `/feed.xml` RSS, sitemap entries, nav + palette entries
+- [x] Shiki highlighting from skin tokens (Rust, Solidity, Lean 4; Noir/Circom as Rust); `<Callout>`, `<Spoiler>`
+- [ ] Ashiq: set `repo` in `src/content/aoc.ts` once the AoC 2026 solutions repo exists; confirm 2026 has 12 days
+- [ ] Ashiq: confirm Damn Vulnerable DeFi version/challenge count (set to 18 for v4)
+- [ ] Merge to `main` (production) after review
