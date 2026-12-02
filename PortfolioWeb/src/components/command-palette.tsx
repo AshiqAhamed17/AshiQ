@@ -39,6 +39,10 @@ export default function CommandPalette() {
       { label: "experience", group: "jump", run: go("experience") },
       { label: "contact", group: "jump", run: go("contact") },
       { label: "writeups", group: "page", run: () => router.push("/writeups") },
+      { label: "writing", group: "page", run: () => router.push("/writing") },
+      { label: "advent of code", group: "page", run: () => router.push("/aoc") },
+      { label: "log", group: "page", run: () => router.push("/log") },
+      { label: "rss feed", group: "open", run: external("/feed.xml") },
       ...SKINS.map((s) => ({ label: `theme ${s.label}`, group: "skin", run: () => setSkin(s.id) })),
       {
         label: "copy link in this theme",

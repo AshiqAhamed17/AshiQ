@@ -162,12 +162,14 @@ export const siteConfig = {
   },
 
   // ── Navigation (top bar) ──────────────────────────────────────────────────
+  //  `onlyIfPosts` hides an item until that section has a published post.
   nav: [
     { label: "projects", href: "/#projects" },
-    { label: "findings", href: "/#findings" },
-    { label: "experience", href: "/#experience" },
+    { label: "writing", href: "/writing", onlyIfPosts: "writing" },
     { label: "writeups", href: "/writeups" },
-  ],
+    { label: "aoc", href: "/aoc" },
+    { label: "log", href: "/log" },
+  ] as { label: string; href: string; onlyIfPosts?: "writing" | "ctf" | "aoc" }[],
 
   // ── Projects ──────────────────────────────────────────────────────────────
   projects: [

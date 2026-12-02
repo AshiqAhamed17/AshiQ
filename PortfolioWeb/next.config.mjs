@@ -10,8 +10,8 @@ const nextConfig = {
       { source: "/hackathons", destination: "/#experience", permanent: true },
       { source: "/research", destination: "/", permanent: true },
       { source: "/newsletter", destination: "/", permanent: true },
-      { source: "/blogs/:path*", destination: "/writeups", permanent: true },
-      { source: "/feed.xml", destination: "/", permanent: false },
+      { source: "/blogs", destination: "/writing", permanent: true },
+      { source: "/blogs/:path*", destination: "/writing", permanent: true },
     ];
   },
 };

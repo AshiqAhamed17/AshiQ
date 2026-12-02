@@ -22,7 +22,8 @@ export function buildMetadata({ title, description, path = "", image }: BuildMet
   return {
     title: title ?? seo.defaultTitle,
     description: pageDescription,
-    alternates: { canonical: url },
+    // Page alternates replace the layout's, so the RSS link is repeated here.
+    alternates: { canonical: url, types: { "application/rss+xml": [{ url: "/feed.xml", title: `${identity.name} · log` }] } },
     openGraph: {
       type: "website",
       locale: seo.locale,

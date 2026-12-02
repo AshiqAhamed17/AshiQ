@@ -44,7 +44,10 @@ export const metadata: Metadata = {
     images: [seo.ogImage],
     creator: seo.twitterHandle,
   },
-  alternates: { canonical: contact.siteUrl },
+  alternates: {
+    canonical: contact.siteUrl,
+    types: { "application/rss+xml": [{ url: "/feed.xml", title: `${identity.name} · log` }] },
+  },
 };
 
 export const viewport: Viewport = {

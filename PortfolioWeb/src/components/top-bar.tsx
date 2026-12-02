@@ -1,10 +1,13 @@
 import Link from "next/link";
 import SkinPicker from "@/components/skin-picker";
 import { PaletteButton } from "@/components/client-bits";
+import { loadPosts } from "@/lib/content";
 import { siteConfig } from "@/site.config";
 
-export default function TopBar() {
-  const { identity, nav, github, contact } = siteConfig;
+export default async function TopBar() {
+  const { identity, github, contact } = siteConfig;
+  const posts = await loadPosts();
+  const nav = siteConfig.nav.filter((n) => !n.onlyIfPosts || posts.some((p) => p.kind === n.onlyIfPosts));
 
   return (
     <header className="mx-auto flex max-w-[1140px] flex-wrap items-center justify-between gap-x-5 gap-y-3.5 px-4 pt-6 pb-7 md:px-6">
