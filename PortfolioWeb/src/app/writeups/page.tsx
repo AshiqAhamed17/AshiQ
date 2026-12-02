@@ -1,6 +1,9 @@
 import Link from "next/link";
 import SectionHeading from "@/components/sections/section-heading";
+import SeriesProgress from "@/components/posts/series-progress";
 import { SeverityChips } from "@/components/severity";
+import { series as allSeries } from "@/content/series";
+import { byKind, loadPosts } from "@/lib/content";
 import { buildMetadata } from "@/lib/metadata";
 import { writeupEntries, type WriteupEntry } from "@/lib/writeups";
 import { siteConfig } from "@/site.config";
@@ -35,7 +38,8 @@ function Entry({ w }: { w: WriteupEntry }) {
   );
 }
 
-export default function WriteupsPage() {
+export default async function WriteupsPage() {
+  const ctfPosts = byKind(await loadPosts(), "ctf");
   const { security } = siteConfig;
   const byDate = [...writeupEntries].sort((a, b) => b.date.localeCompare(a.date));
   const audits = byDate.filter((w) => w.category === "Audit");
@@ -81,7 +85,21 @@ export default function WriteupsPage() {
       </section>
 
       <section className="mt-14">
-        <SectionHeading title="ctf" note={`${ctf.length} series`} />
+        <SectionHeading title="ctf series" note={`${allSeries.length} in progress`} />
+        <ul className="m-0 mb-6 grid list-none gap-[18px] p-0 md:grid-cols-2">
+          {allSeries.map((s) => (
+            <li key={s.slug} className="group relative border border-line bg-panel px-5 py-4 hover:border-foreground">
+              <h3 className="m-0 text-[15px] font-medium">
+                <Link href={`/writeups/ctf/${s.slug}`} className="after:absolute after:inset-0">
+                  {s.title} →
+                </Link>
+              </h3>
+              <p className="mt-1.5 mb-4 font-sans text-sm leading-[1.6] text-mute">{s.description}</p>
+              <SeriesProgress series={s} solved={ctfPosts.filter((p) => p.series === s.slug).length} />
+            </li>
+          ))}
+        </ul>
+        <SectionHeading title="ctf" as="h3" note={`${ctf.length} series`} />
         <ul className="m-0 list-none border border-line bg-panel p-0">
           {ctf.map((w) => (
             <Entry key={w.slug} w={w} />
