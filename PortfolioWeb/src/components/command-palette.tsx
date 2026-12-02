@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { setSkin } from "@/components/skin-picker";
 import { EVENTS, copyText, emit, on } from "@/lib/site-events";
-import { SKINS } from "@/lib/skins";
+import { SKINS, isSkin, shareLinkPath } from "@/lib/skins";
 import { siteConfig } from "@/site.config";
 
 interface Command {
@@ -40,6 +40,14 @@ export default function CommandPalette() {
       { label: "contact", group: "jump", run: go("contact") },
       { label: "writeups", group: "page", run: () => router.push("/writeups") },
       ...SKINS.map((s) => ({ label: `theme ${s.label}`, group: "skin", run: () => setSkin(s.id) })),
+      {
+        label: "copy link in this theme",
+        group: "share",
+        run: () => {
+          const current = document.documentElement.dataset.skin;
+          copyText(`${window.location.origin}${shareLinkPath(isSkin(current) ? current : "dark")}`);
+        },
+      },
       {
         label: "prove latest day",
         group: "merkle",
