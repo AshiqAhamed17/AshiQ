@@ -1,0 +1,34 @@
+---
+# Copy to content/ctf/damn-vulnerable-defi/<slug>.mdx, e.g. 03-truster.mdx.
+# The folder name is the series; add new series in src/content/series.ts first.
+title: "Truster"
+date: 2026-12-12
+summary: "A flash-loan pool that lets the borrower make any call: approve yourself, then drain it."
+challenge: 3                # number within the series; sets the order and the solved count
+tags: [security, evm, flash-loans]
+draft: true
+---
+
+## The setup
+
+What the contracts do and what you're asked to achieve.
+
+## The bug
+
+Which assumption breaks, with the relevant lines:
+
+```solidity
+target.functionCall(data);
+```
+
+## The exploit
+
+```solidity
+function test_truster() public checkSolvedByPlayer() {
+    // ...
+}
+```
+
+## The fix
+
+What the code should have done instead.

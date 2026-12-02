@@ -1,0 +1,34 @@
+---
+# Copy to content/writing/<slug>.mdx (no leading underscore) to publish at /writing/<slug>.
+title: "Why nullifiers, not balances"
+date: 2026-12-10            # YYYY-MM-DD
+summary: "One or two sentences shown in lists, search results and link previews."
+tags: [zk, privacy, noir]   # lowercase; used by /log filters
+draft: true                 # true = only visible in `bun run dev`; delete the line to publish
+---
+
+Write in Markdown. Headings start at `##`.
+
+## Code
+
+```rust
+fn main() {
+    println!("Rust, Solidity, Lean 4 and Noir all highlight");
+}
+```
+
+```noir
+fn main(secret: Field, pub commitment: Field) {
+    assert(std::hash::poseidon::bn254::hash_1([secret]) == commitment);
+}
+```
+
+## Components
+
+<Callout kind="proven" title="Invariant">
+  `kind` is note, hidden, public, trusted or proven; the border takes that colour.
+</Callout>
+
+<Spoiler label="show the answer">
+  Anything inside stays collapsed until the reader opens it.
+</Spoiler>

@@ -37,8 +37,14 @@ export const markdownComponents: Components = {
     ) : (
       <code className="border border-line bg-panel-2 px-1.5 py-px font-mono text-[0.86em] text-foreground" {...props} />
     ),
-  pre: ({ node, ...props }) => (
-    <pre className="md-pre my-5 overflow-x-auto border border-line bg-panel p-4 font-mono text-[12.5px] leading-[1.65]" {...props} />
+  // Works for both renderers: rehype-highlight (writeups) and Shiki (MDX posts,
+  // whose <pre> brings its own class and inline style).
+  pre: ({ node, className, style, ...props }) => (
+    <pre
+      {...props}
+      style={{ ...style, backgroundColor: undefined }}
+      className={`md-pre my-5 overflow-x-auto border border-line bg-panel p-4 font-mono text-[12.5px] leading-[1.65] [&>code]:border-0 [&>code]:bg-transparent [&>code]:p-0 [&>code]:text-[1em] ${className ?? ""}`}
+    />
   ),
   img: ({ node, alt, ...props }) => (
     // Report images come from GitHub raw URLs of unknown size.

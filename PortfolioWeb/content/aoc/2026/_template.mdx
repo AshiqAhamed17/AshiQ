@@ -1,0 +1,24 @@
+---
+# Copy to content/aoc/2026/day-NN.mdx (two digits: day-07.mdx) to publish at /aoc/2026/7.
+title: "Bridge Repair"      # the puzzle's title
+date: 2026-12-07
+summary: "Brute force over operator choices, pruned from the right; Lean proves the pruning never drops a valid equation."
+stars: 2                    # 0, 1 or 2
+rust:
+  file: src/bin/07.rs       # path in the solutions repo (src/content/aoc.ts → repo)
+  runtime: 1.2ms            # optional
+lean:
+  file: Aoc/Day07.lean      # optional
+  status: proven            # proven, partial or none
+tags: [aoc, rust, lean]
+draft: true
+---
+
+Notes in your own words: the idea, what was tricky, what the proof covers.
+The code tabs below the notes are pulled from the solutions repo, so don't
+paste whole solutions here. Never publish puzzle inputs.
+
+<Spoiler label="show the key idea">
+  Work backwards from the target: subtraction and division are only valid
+  when they leave a non-negative whole number.
+</Spoiler>

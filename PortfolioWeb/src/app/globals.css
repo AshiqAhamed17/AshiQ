@@ -409,6 +409,24 @@
   }
 }
 
+/* Shiki (MDX posts) uses a CSS-variables theme; point its tokens at the skin. */
+:root {
+  --shiki-foreground: var(--soft);
+  --shiki-background: var(--panel);
+  --shiki-token-comment: var(--mute);
+  --shiki-token-keyword: var(--hidden);
+  --shiki-token-string: var(--proven);
+  --shiki-token-string-expression: var(--proven);
+  --shiki-token-constant: var(--trusted);
+  --shiki-token-function: var(--public);
+  --shiki-token-parameter: var(--soft);
+  --shiki-token-punctuation: var(--mute);
+  --shiki-token-link: var(--public);
+  --shiki-token-inserted: var(--proven);
+  --shiki-token-deleted: var(--sev);
+  --shiki-token-changed: var(--trusted);
+}
+
 /* Syntax highlighting for report code blocks (rehype-highlight / hljs classes), from skin tokens. */
 @layer components {
   .md-pre code.hljs {
