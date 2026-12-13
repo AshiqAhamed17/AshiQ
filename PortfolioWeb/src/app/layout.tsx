@@ -90,9 +90,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             source: live.source,
             root: live.root,
             lifetime: live.lifetime,
-            sparkline: live.sparkline,
             ethglobal: live.ethglobal,
-            lastDate: live.days[live.days.length - 1].date,
             cfRating: cf?.rating ?? null,
             build: process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) ?? "dev",
           }}

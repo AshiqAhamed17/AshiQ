@@ -12,10 +12,7 @@ export interface StatusData {
   root: string;
   /** All-time contributions (null when GitHub is unavailable). */
   lifetime: number | null;
-  sparkline: number[];
   ethglobal: number;
-  /** Date (YYYY-MM-DD) of the last sparkline bar. */
-  lastDate: string;
   /** Live Codeforces rating, or null when the API is down. */
   cfRating: number | null;
   /** Short commit hash of this deploy, or "dev". */
@@ -24,7 +21,7 @@ export interface StatusData {
 
 /**
  * Fixed footer, hancore-style: all-time GitHub contributions, the Merkle
- * root of the last 256 days, and the 60-day sparkline. Sector colours apply
+ * root of the last 256 days, and a skyline of world landmarks. Sector colours apply
  * in the f1 skin.
  */
 /** F1 only: DRS opens while you scroll fast, closes when you ease off. */
@@ -52,28 +49,78 @@ function useDrs(enabled: boolean) {
   return enabled && open;
 }
 
-/** Ticks every second in the site timezone; null until mounted so SSR and hydration agree. */
-function useClock(timeZone: string) {
-  const [now, setNow] = useState<string | null>(null);
-  useEffect(() => {
-    const fmt = new Intl.DateTimeFormat("en-GB", { timeZone, hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false });
-    const tick = () => setNow(fmt.format(new Date()));
-    tick();
-    const id = setInterval(tick, 1000);
-    return () => clearInterval(id);
-  }, [timeZone]);
-  return now;
+/** Footer ornament: Big Ben, the Eiffel Tower, a New York skyline, the Taj Mahal, the Burj Khalifa, the pyramids and the Sydney Opera House. */
+function Skyline() {
+  return (
+    <svg
+      viewBox="0 0 400 60"
+      className="ml-auto hidden h-[30px] w-auto shrink-0 text-mute transition-colors hover:text-soft md:block"
+      fill="currentColor"
+      role="img"
+      aria-label="Skyline of world landmarks: New York, London, Paris, Agra, Dubai, Giza and Sydney"
+    >
+      <g>
+        <title>New York</title>
+        <rect x="2" y="36" width="12" height="22" />
+        <path d="M16 58V30H20V20H24V12H27V3H29V12H32V20H36V30H40V58Z" />
+        <path d="M42 58V32L54 26V58Z" />
+        <path d="M58 58V24L66 4L74 24V58Z" />
+        <rect x="76" y="40" width="7" height="18" />
+      </g>
+      <g>
+        <title>London: Big Ben</title>
+        <rect x="86" y="48" width="30" height="10" />
+        <rect x="95" y="26" width="10" height="22" />
+        <rect x="93" y="14" width="14" height="14" />
+        <polygon points="93,14 100,3 107,14" />
+        <rect x="99.5" y="0" width="1" height="4" />
+        <circle cx="100" cy="21" r="3.2" fill="var(--background)" />
+      </g>
+      <g>
+        <title>Paris: Eiffel Tower</title>
+        <path d="M129 58C138 48 142 40 146 30L148.5 14L151 3H153L155.5 14L158 30C162 40 166 48 175 58H168C162 50 158 46 152 46C146 46 142 50 136 58Z" />
+        <rect x="143" y="30" width="18" height="2" />
+        <rect x="147" y="16" width="10" height="1.6" />
+      </g>
+      <g>
+        <title>Agra: Taj Mahal</title>
+        <rect x="190" y="54" width="60" height="4" />
+        <rect x="205" y="36" width="30" height="20" />
+        <ellipse cx="220" cy="33" rx="9" ry="9" />
+        <rect x="219.6" y="16" width="0.8" height="8" />
+        <ellipse cx="210" cy="35" rx="3" ry="3" />
+        <ellipse cx="230" cy="35" rx="3" ry="3" />
+        <rect x="193" y="28" width="4" height="28" />
+        <ellipse cx="195" cy="27" rx="3" ry="3" />
+        <rect x="243" y="28" width="4" height="28" />
+        <ellipse cx="245" cy="27" rx="3" ry="3" />
+      </g>
+      <g>
+        <title>Dubai: Burj Khalifa</title>
+        <path d="M265 58V46H267V36H269V26H270.5V14H271.5V3H272.5V14H274V26H276V36H278V46H280V58Z" />
+      </g>
+      <g>
+        <title>Giza: Pyramids</title>
+        <path d="M292 58L316 32L340 58Z" />
+        <path d="M334 58L346 44L358 58Z" />
+      </g>
+      <g>
+        <title>Sydney: Opera House</title>
+        <rect x="360" y="55" width="40" height="3" />
+        <path d="M362 58C362 44 368 38 378 36C376 44 376 52 376 58Z" />
+        <path d="M374 58C374 46 380 40 390 38C388 46 388 52 388 58Z" />
+        <path d="M384 58C384 52 388 46 398 44V58Z" />
+      </g>
+      <rect x="0" y="57" width="400" height="1" />
+    </svg>
+  );
 }
-
-const dayBefore = (iso: string, back: number) => new Date(Date.parse(`${iso}T00:00:00Z`) - back * 86_400_000).toISOString().slice(0, 10);
 
 export default function StatusBar({ data }: { data: StatusData }) {
   const skin = useSkin();
   const drs = useDrs(skin === "f1");
   const live = data.source === "github";
-  const max = Math.max(1, ...data.sparkline);
-  const { identity, security, github } = siteConfig;
-  const clock = useClock(identity.timezone);
+  const { identity, security, github, linkedinFollowers } = siteConfig;
   const nextSkin = SKINS[(SKINS.findIndex((k) => k.id === skin) + 1) % SKINS.length].id;
 
   type Cell = {
@@ -102,7 +149,8 @@ export default function StatusBar({ data }: { data: StatusData }) {
     },
     { label: "ethglobal", value: String(data.ethglobal), sector: "g" },
     { label: "writeups", value: security.writeupsCount },
-    { label: "codeforces", value: data.cfRating !== null ? String(data.cfRating) : "—", sector: "y", href: "/problems", title: "live Codeforces rating" },
+    { label: "linkedin", value: linkedinFollowers, sector: "y" },
+    { label: "codeforces", value: data.cfRating !== null ? String(data.cfRating) : "—", sector: "g", href: "/problems", title: "live Codeforces rating" },
     { label: "contribs · all time", value: data.lifetime !== null ? data.lifetime.toLocaleString("en") : "—", sector: "p" },
     {
       label: "root",
@@ -116,7 +164,6 @@ export default function StatusBar({ data }: { data: StatusData }) {
       href: data.build === "dev" ? undefined : `${github.url}/AshiQ/commit/${data.build}`,
       title: "commit this deploy was built from",
     },
-    { label: identity.timezoneLabel, value: clock ?? "--:--:--" },
     {
       label: "theme",
       value: `${SKINS.find((k) => k.id === skin)?.label ?? skin} ↻`,
@@ -167,22 +214,7 @@ export default function StatusBar({ data }: { data: StatusData }) {
             </b>
           </div>
         )}
-        {live && (
-          <div
-            className="ml-auto hidden h-[22px] items-end gap-px md:flex"
-            role="img"
-            aria-label={`Contributions over the last ${data.sparkline.length} days (square-root scale)`}
-          >
-            {data.sparkline.map((v, i) => (
-              <i
-                key={i}
-                title={`${dayBefore(data.lastDate, data.sparkline.length - 1 - i)}: ${v} contribution${v === 1 ? "" : "s"}`}
-                className={`block w-0.5 ${i === data.sparkline.length - 1 ? "bg-foreground" : "bg-mute hover:bg-foreground"}`}
-                style={{ height: `${2 + Math.sqrt(v / max) * 20}px` }}
-              />
-            ))}
-          </div>
-        )}
+        <Skyline />
       </div>
     </footer>
   );
