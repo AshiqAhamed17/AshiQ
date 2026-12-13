@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useSkin } from "@/components/skin-picker";
+import Link from "next/link";
+import { setSkin, useSkin } from "@/components/skin-picker";
+import { copyText } from "@/lib/site-events";
 import { SKINS } from "@/lib/skins";
 import { siteConfig } from "@/site.config";
 
@@ -12,6 +14,12 @@ export interface StatusData {
   lifetime: number | null;
   sparkline: number[];
   ethglobal: number;
+  /** Date (YYYY-MM-DD) of the last sparkline bar. */
+  lastDate: string;
+  /** Live Codeforces rating, or null when the API is down. */
+  cfRating: number | null;
+  /** Short commit hash of this deploy, or "dev". */
+  build: string;
 }
 
 /**
@@ -44,32 +52,107 @@ function useDrs(enabled: boolean) {
   return enabled && open;
 }
 
+/** Ticks every second in the site timezone; null until mounted so SSR and hydration agree. */
+function useClock(timeZone: string) {
+  const [now, setNow] = useState<string | null>(null);
+  useEffect(() => {
+    const fmt = new Intl.DateTimeFormat("en-GB", { timeZone, hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false });
+    const tick = () => setNow(fmt.format(new Date()));
+    tick();
+    const id = setInterval(tick, 1000);
+    return () => clearInterval(id);
+  }, [timeZone]);
+  return now;
+}
+
+const dayBefore = (iso: string, back: number) => new Date(Date.parse(`${iso}T00:00:00Z`) - back * 86_400_000).toISOString().slice(0, 10);
+
 export default function StatusBar({ data }: { data: StatusData }) {
   const skin = useSkin();
   const drs = useDrs(skin === "f1");
   const live = data.source === "github";
   const max = Math.max(1, ...data.sparkline);
-  const { identity, security, linkedinFollowers } = siteConfig;
+  const { identity, security, github } = siteConfig;
+  const clock = useClock(identity.timezone);
+  const nextSkin = SKINS[(SKINS.findIndex((k) => k.id === skin) + 1) % SKINS.length].id;
 
-  const cells: { label: string; value: string; sector?: "p" | "g" | "y"; className?: string }[] = [
-    { label: identity.name, value: identity.handle.toUpperCase(), className: "tracking-[0.08em]" },
+  type Cell = {
+    label: string;
+    value: React.ReactNode;
+    sector?: "p" | "g" | "y";
+    className?: string;
+    href?: string;
+    onClick?: () => void;
+    title?: string;
+  };
+  const cells: Cell[] = [
+    {
+      label: identity.name,
+      value: (
+        <>
+          <i
+            aria-hidden="true"
+            className={`mr-1.5 inline-block h-1.5 w-1.5 rounded-full align-middle ${live ? "bg-proven motion-safe:animate-pulse" : "bg-dim"}`}
+          />
+          {identity.handle.toUpperCase()}
+        </>
+      ),
+      className: "tracking-[0.08em]",
+      title: live ? "live data from GitHub" : "GitHub unavailable: live numbers hidden",
+    },
     { label: "ethglobal", value: String(data.ethglobal), sector: "g" },
     { label: "writeups", value: security.writeupsCount },
-    { label: "linkedin", value: linkedinFollowers, sector: "y" },
+    { label: "codeforces", value: data.cfRating !== null ? String(data.cfRating) : "—", sector: "y", href: "/problems", title: "live Codeforces rating" },
     { label: "contribs · all time", value: data.lifetime !== null ? data.lifetime.toLocaleString("en") : "—", sector: "p" },
-    { label: "root", value: `0x${data.root.slice(0, 8)}` },
-    { label: "theme", value: SKINS.find((s) => s.id === skin)?.label ?? skin },
+    {
+      label: "root",
+      value: `0x${data.root.slice(0, 8)}`,
+      onClick: () => copyText(`0x${data.root}`),
+      title: "SHA-256 Merkle root of the last 256 days of contributions. Click to copy.",
+    },
+    {
+      label: "build",
+      value: data.build,
+      href: data.build === "dev" ? undefined : `${github.url}/AshiQ/commit/${data.build}`,
+      title: "commit this deploy was built from",
+    },
+    { label: identity.timezoneLabel, value: clock ?? "--:--:--" },
+    {
+      label: "theme",
+      value: `${SKINS.find((k) => k.id === skin)?.label ?? skin} ↻`,
+      onClick: () => setSkin(nextSkin),
+      title: "click to switch theme",
+    },
   ];
 
+  const valueClass = (c: Cell) => `status-value font-medium tabular-nums ${c.className ?? ""}`;
+  const hover = "hover:text-foreground focus-visible:text-foreground";
+
   return (
-    <footer className="status-bar static mt-20 border-t border-line bg-background/90 px-6 py-2.5 backdrop-blur-md md:fixed md:inset-x-0 md:bottom-0 md:mt-0 md:pb-[calc(10px+env(safe-area-inset-bottom,0px))]">
-      <div className="mx-auto flex max-w-[1140px] flex-wrap items-end gap-x-7 gap-y-3 md:flex-nowrap md:overflow-x-auto">
+    <footer className="status-bar static mt-20 border-t border-line bg-background/90 px-6 py-2.5 md:px-0 backdrop-blur-md md:fixed md:inset-x-0 md:bottom-0 md:mt-0 md:pb-[calc(10px+env(safe-area-inset-bottom,0px))]">
+      <div className="mx-auto flex max-w-[1140px] flex-wrap items-end gap-x-7 gap-y-3 md:flex-nowrap md:overflow-x-auto md:px-6">
         {cells.map((c) => (
           <div key={c.label} className="shrink-0">
             <small className="block text-[10px] tracking-[0.12em] text-dim uppercase">{c.label}</small>
-            <b className={`status-value font-medium tabular-nums ${c.className ?? ""}`} data-sector={c.sector}>
-              {c.value}
-            </b>
+            {c.href ? (
+              c.href.startsWith("/") ? (
+                <Link href={c.href} title={c.title} className={`${valueClass(c)} ${hover}`} data-sector={c.sector}>
+                  {c.value}
+                </Link>
+              ) : (
+                <a href={c.href} target="_blank" rel="noopener noreferrer" title={c.title} className={`${valueClass(c)} ${hover}`} data-sector={c.sector}>
+                  {c.value}
+                </a>
+              )
+            ) : c.onClick ? (
+              <button type="button" onClick={c.onClick} title={c.title} className={`${valueClass(c)} cursor-pointer ${hover}`} data-sector={c.sector}>
+                {c.value}
+              </button>
+            ) : (
+              <b title={c.title} className={valueClass(c)} data-sector={c.sector}>
+                {c.value}
+              </b>
+            )}
           </div>
         ))}
         {skin === "f1" && (
@@ -91,7 +174,12 @@ export default function StatusBar({ data }: { data: StatusData }) {
             aria-label={`Contributions over the last ${data.sparkline.length} days (square-root scale)`}
           >
             {data.sparkline.map((v, i) => (
-              <i key={i} className="block w-0.5 bg-mute" style={{ height: `${2 + Math.sqrt(v / max) * 20}px` }} />
+              <i
+                key={i}
+                title={`${dayBefore(data.lastDate, data.sparkline.length - 1 - i)}: ${v} contribution${v === 1 ? "" : "s"}`}
+                className={`block w-0.5 ${i === data.sparkline.length - 1 ? "bg-foreground" : "bg-mute hover:bg-foreground"}`}
+                style={{ height: `${2 + Math.sqrt(v / max) * 20}px` }}
+              />
             ))}
           </div>
         )}

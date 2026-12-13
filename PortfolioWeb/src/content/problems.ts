@@ -16,6 +16,6 @@ export const cses = {
 };
 
 export const otherPlatforms: { name: string; stat: string; url?: string }[] = [
-  { name: "LeetCode", stat: "rating 1,516" },
-  { name: "CodeChef", stat: "2★" },
+  { name: "LeetCode", stat: "rating 1,516", url: "https://leetcode.com/u/Ashiq17/" },
+  { name: "CodeChef", stat: "2★", url: "https://www.codechef.com/users/ashiq_17" },
 ];

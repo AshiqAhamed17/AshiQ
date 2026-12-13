@@ -5,6 +5,8 @@ import CommandPalette from "@/components/command-palette";
 import Marquee from "@/components/marquee";
 import SkinExtras from "@/components/skin-extras";
 import StatusBar from "@/components/status-bar";
+import { codeforces } from "@/content/problems";
+import { fetchCodeforces } from "@/lib/codeforces";
 import Toaster from "@/components/toaster";
 import TopBar from "@/components/top-bar";
 import { fontVariables } from "@/lib/fonts";
@@ -57,7 +59,7 @@ export const viewport: Viewport = {
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const live = await getLiveData();
+  const [live, cf] = await Promise.all([getLiveData(), fetchCodeforces(codeforces.handle)]);
   const jsonLd = [{ "@context": "https://schema.org", ...getPersonSchema() }, getWebsiteSchema(), getProfilePageSchema()];
 
   return (
@@ -90,6 +92,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             lifetime: live.lifetime,
             sparkline: live.sparkline,
             ethglobal: live.ethglobal,
+            lastDate: live.days[live.days.length - 1].date,
+            cfRating: cf?.rating ?? null,
+            build: process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) ?? "dev",
           }}
         />
         <SkinExtras

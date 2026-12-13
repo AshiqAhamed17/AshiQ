@@ -14,11 +14,19 @@ export const metadata = buildMetadata({
   path: "/problems",
 });
 
-function Stat({ label, value }: { label: string; value: string }) {
+function Stat({ label, value, href }: { label: string; value: string; href?: string }) {
   return (
     <div>
       <dt className="text-[10px] tracking-[0.12em] text-dim uppercase">{label}</dt>
-      <dd className="m-0 mt-0.5 text-[15px] font-medium tabular-nums">{value}</dd>
+      <dd className="m-0 mt-0.5 text-[15px] font-medium tabular-nums">
+        {href ? (
+          <a href={href} target="_blank" rel="noopener noreferrer" className="border-b border-dim hover:border-foreground">
+            {value} ↗
+          </a>
+        ) : (
+          value
+        )}
+      </dd>
     </div>
   );
 }
@@ -96,7 +104,7 @@ export default async function Problems() {
 
         <Card title="Earlier" note="Older practice, kept for context.">
           {otherPlatforms.map((p) => (
-            <Stat key={p.name} label={p.name} value={p.stat} />
+            <Stat key={p.name} label={p.name} value={p.stat} href={p.url} />
           ))}
         </Card>
       </div>
