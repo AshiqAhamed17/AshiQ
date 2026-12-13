@@ -1,4 +1,4 @@
-# ashqq.vercel.app
+# ashq.xyz
 
 Personal site of Ashiq Ahamed: CS student, blockchain & ZK engineer, backend in Rust.
 

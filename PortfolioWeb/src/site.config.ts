@@ -109,7 +109,7 @@ export const siteConfig = {
   // ── Contact & links ───────────────────────────────────────────────────────
   contact: {
     email: "aashiq121205@gmail.com",
-    siteUrl: "https://ashqq.vercel.app",
+    siteUrl: "https://www.ashq.xyz",
     resumeUrl: "/Resume0.pdf",
     availability:
       "I'm most interested in protocol, ZK and EVM engineering. If your team is building privacy infrastructure, I'd like to hear what you're working on.",

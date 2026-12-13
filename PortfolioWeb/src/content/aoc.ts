@@ -19,7 +19,7 @@ export const aocYears: AocYear[] = [
   {
     year: 2026,
     days: 12,
-    repo: "",
+    repo: "AshiqAhamed17/aoc-2026",
     branch: "main",
     languages: ["Rust", "Lean 4"],
     goal: "Every day in Rust, then the core of the solution proved correct in Lean 4.",
