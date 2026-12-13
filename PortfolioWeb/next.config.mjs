@@ -6,7 +6,7 @@ const nextConfig = {
   async redirects() {
     return [
       // Old *.vercel.app addresses -> the custom domain. Exact hosts only, so preview deployments keep working.
-      ...["ashqq.vercel.app", "ashiq.vercel.app"].map((host) => ({
+      ...["ashqq.vercel.app"].map((host) => ({
         source: "/:path*",
         has: [{ type: "host", value: host }],
         destination: "https://www.ashq.xyz/:path*",
