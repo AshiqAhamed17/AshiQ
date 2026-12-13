@@ -40,6 +40,7 @@ export default function CommandPalette() {
       { label: "contact", group: "jump", run: go("contact") },
       { label: "writeups", group: "page", run: () => router.push("/writeups") },
       { label: "writing", group: "page", run: () => router.push("/writing") },
+      { label: "problem solving", group: "page", run: () => router.push("/problems") },
       { label: "advent of code", group: "page", run: () => router.push("/aoc") },
       { label: "log", group: "page", run: () => router.push("/log") },
       { label: "rss feed", group: "open", run: external("/feed.xml") },

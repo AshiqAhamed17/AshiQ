@@ -167,7 +167,7 @@ export const siteConfig = {
     { label: "projects", href: "/#projects" },
     { label: "writing", href: "/writing", onlyIfPosts: "writing" },
     { label: "writeups", href: "/writeups" },
-    { label: "aoc", href: "/aoc" },
+    { label: "problems", href: "/problems" },
     { label: "log", href: "/log" },
   ] as { label: string; href: string; onlyIfPosts?: "writing" | "ctf" | "aoc" }[],
 
