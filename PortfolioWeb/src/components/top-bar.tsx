@@ -15,7 +15,7 @@ export default async function TopBar() {
         <i className="inline-grid h-6 w-6 place-items-center border border-foreground text-[10.5px] font-bold tracking-[-0.04em] not-italic">
           {identity.initials}
         </i>
-        ashiq.dev
+        ashq.xyz
       </Link>
       <nav aria-label="Main" className="flex flex-wrap items-center gap-x-5 gap-y-2 text-mute">
         {nav.map((n) => (

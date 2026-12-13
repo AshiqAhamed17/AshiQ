@@ -87,7 +87,7 @@ export const siteConfig = {
   identity: {
     name: "Ashiq Ahamed",
     handle: "ashiq@eth",
-    initials: "AA",
+    initials: "AQ",
     title: "Blockchain & ZK Engineer",
     tagline: "CS Student · Blockchain & ZK Engineer · Backend (Rust)",
     lede: [
@@ -133,7 +133,7 @@ export const siteConfig = {
   ],
 
   /** Shown small in the contact section, never as a headline stat. */
-  competitive: "leetcode 1,516 · codechef 2★ · codeforces 953",
+  competitive: "leetcode 1,516 · codechef 2★ · codeforces 1,068",
 
   // ── SEO ───────────────────────────────────────────────────────────────────
   seo: {
@@ -189,7 +189,7 @@ export const siteConfig = {
       ],
       links: [
         { label: "repo", href: `${GH}/quietodds` },
-        { label: "live app", href: "https://quietodds.vercel.app" },
+        { label: "live app", href: "https://quietodds.ashq.xyz" },
         { label: "threat model", href: `${GH}/quietodds/blob/main/docs/threat-model.md` },
       ],
       preview: { src: "/project-imgs/quietodds.jpg", width: 1600, height: 914 },

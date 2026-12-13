@@ -3,7 +3,7 @@ import { ImageResponse } from "next/og";
 export const size = { width: 180, height: 180 };
 export const contentType = "image/png";
 
-/** The "AA" box from the top bar. */
+/** The "AQ" box from the top bar. */
 export default function Icon() {
   return new ImageResponse(
     (
@@ -23,7 +23,7 @@ export default function Icon() {
           fontFamily: "monospace",
         }}
       >
-        AA
+        AQ
       </div>
     ),
     size,
